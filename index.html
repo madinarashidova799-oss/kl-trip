@@ -9,108 +9,123 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday travel, calm and sunny, the useful facts always in reach
-   IDEA a quest map of the city: one hand-drawn route line that loops down the page through every stop, like the Riga quest and Samara timeline
-   PICTURE hero photo of the towers with a white route line and pins; real-coordinate route maps by day; tilted photo cards per day
-   COLOUR warm white ground, near-black ink and route line, one colour per day used as pastel note fields (lilac, mint, sky, peach)
-   TYPE Unbounded for titles and times, Onest for text (both Cyrillic)
-   LAYOUT laptop: centre line, stops alternate left and right; phone: line on the left, one column */
-:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#121417);--ink:light-dark(#16181b,#eef0f2);--mute:light-dark(#52575e,#a9b0b8);--card:light-dark(#ffffff,#1c2024);--rule:light-dark(#e6e3dc,#2c3137);--line:light-dark(#16181b,#e8eaec);--chip:light-dark(#f1efe9,#262a2f);--ok:light-dark(#1d7a46,#6fd39a);--check:light-dark(#9a5b00,#f3b65a);--risk:light-dark(#b3261e,#ff8a80)}
+/* VOICE  a travel companion in the pocket: calm, sure, every fact one tap away
+   IDEA   each day is a stamped page of a passport: a full block of the day's colour, then a route line looping through the stops
+   PICTURE real photos of the places inside each day's stamp; the winding route line between stop cards
+   COLOUR warm paper ground, near-black ink; one saturated colour per day owns its header and the nav pill, its pastel holds the rain notes
+   TYPE   Unbounded for dates, titles and times; Onest for reading (both Cyrillic)
+   LAYOUT sticky day ribbon under the hero; laptop: line in the middle, stops alternate; phone: line on the left, one column */
+:root{color-scheme:light dark;--bg:light-dark(#f7f4ee,#111316);--ink:light-dark(#17181b,#eef0f2);--mute:light-dark(#4f545b,#aab1b9);--card:light-dark(#ffffff,#1b1f24);--rule:light-dark(#e3ded3,#2d3238);--line:light-dark(#17181b,#e6e8ea);--chip:light-dark(#efebe3,#252a30);--chg:light-dark(#fff3d1,#30290f);--chg-ink:light-dark(#6b4a00,#f6cf73);--ok:light-dark(#1d7a46,#6fd39a);--check:light-dark(#8f5400,#f3b65a);--risk:light-dark(#b3261e,#ff8a80);--nav-h:64px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:20px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Onest,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
-a{color:inherit}
+html{scroll-padding-top:calc(var(--nav-h) + 12px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Onest,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+::selection{background:color-mix(in srgb,var(--line) 85%,transparent);color:var(--bg)}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--ring,#2563c9);outline-offset:3px;border-radius:8px}
 h1,h2,h3{font-family:Unbounded,Onest,system-ui,sans-serif;font-weight:500;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
 h2{font-size:clamp(28px,4.4vw,44px)}
-h3{font-size:clamp(20px,2.4vw,24px)}
 .wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
-.band{padding-block:clamp(32px,5vw,72px)}
+.band{padding-block:clamp(40px,6vw,80px) 0}
 .lead{font-size:17px;color:var(--mute);max-width:62ch;margin:12px 0 0}
+
+/* hero */
 .hero{padding-top:16px}
-.hero-box{position:relative;border-radius:28px;overflow:hidden;min-height:min(78svh,700px);display:grid;align-content:end;background:#2b3a2f}
+.hero-box{position:relative;border-radius:28px;overflow:hidden;min-height:min(72svh,640px);display:grid;align-content:end;background:#2b3a2f}
 .hero-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero-box::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,14,12,0) 35%,rgba(10,14,12,.78) 100%)}
-.hero-route{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
-.hero-text{position:relative;z-index:2;color:#fff;padding:clamp(20px,4vw,48px);display:grid;gap:14px}
-.hero-text h1{font-size:clamp(44px,9vw,104px);font-weight:600}
-.hero-sub{font-size:clamp(17px,2vw,20px);max-width:46ch;margin:0}
+.hero-box::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,10,.1) 20%,rgba(8,12,10,.82) 100%)}
+.hero-text{position:relative;z-index:2;color:#fff;padding:clamp(20px,4vw,48px);display:grid;gap:16px}
+.hero-text h1{font-size:clamp(40px,10.5vw,104px);font-weight:600;letter-spacing:-.03em;line-height:1}
+.hero-sub{font-size:clamp(16px,2vw,19px);max-width:52ch;margin:0;color:rgba(255,255,255,.92)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:7px 14px;font-size:14px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);color:#fff;text-decoration:none;backdrop-filter:blur(6px)}
-a.chip:hover{background:rgba(255,255,255,.28)}
-.credit{position:absolute;z-index:2;right:14px;top:12px;font-size:13px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:8px 14px;font-size:14px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);color:#fff;text-decoration:none;backdrop-filter:blur(8px)}
+.chip.go{background:#fff;color:#17181b;border-color:#fff;font-weight:700}
+a.chip:hover{background:rgba(255,255,255,.26)}
+.chip svg{width:16px;height:16px;flex:none}
+.credit{position:absolute;z-index:2;right:16px;top:14px;font-size:13px;color:#fff;background:rgba(0,0,0,.38);padding:4px 10px;border-radius:999px;text-decoration:none}
+
+/* sticky day ribbon */
+.daynav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--rule);margin-top:20px}
+.dn-in{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:8px max(4vw,16px);max-width:1240px;margin:0 auto}
+.dn-in::-webkit-scrollbar{display:none}
+.dn{scroll-snap-align:center;flex:none;display:grid;justify-items:center;align-content:center;min-width:64px;min-height:48px;padding:4px 12px;border-radius:16px;text-decoration:none;background:var(--card);border:1px solid var(--rule);line-height:1.15;transition:background .25s cubic-bezier(.2,.8,.2,1),color .25s}
+.dn b{font-family:Unbounded,sans-serif;font-weight:500;font-size:15px;white-space:nowrap}
+.dn small{font-size:12px;color:var(--mute);white-space:nowrap}
+.dn i{width:8px;height:8px;border-radius:50%;background:var(--c);margin-bottom:3px}
+.dn.on{background:var(--c);border-color:var(--c);color:var(--fg)}
+.dn.on small{color:inherit;opacity:.85}.dn.on i{background:var(--fg)}
+.dn.today b::after{content:" · сегодня";font-family:Onest,sans-serif;font-size:12px;font-weight:700}
+.dn.misc{font-weight:700;font-size:14px;min-width:auto}
+
+/* before the trip */
 .todo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:24px}
-.note{background:var(--p,var(--chip));border-radius:18px;padding:16px 18px 16px 22px;position:relative;color:var(--ink)}
-.note::before{content:"";position:absolute;left:9px;top:14px;bottom:14px;width:4px;border-radius:4px;background:var(--c,var(--ink))}
+.note{background:var(--p,var(--chip));border-radius:18px;padding:16px 18px 16px 24px;position:relative;color:var(--ink)}
+.note::before{content:"";position:absolute;left:10px;top:14px;bottom:14px;width:4px;border-radius:4px;background:var(--c,var(--ink))}
 .note b{display:block;margin-bottom:4px}
 .note p{margin:0}
 .flights{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:24px}
 .fl{background:var(--card);border:1px solid var(--rule);border-radius:20px;padding:18px}
 .fl .no{font-family:Unbounded,sans-serif;font-size:20px}
 .fl .rt{font-size:15px;color:var(--mute);margin-top:2px}
-.fl .tm{display:flex;justify-content:space-between;gap:10px;margin-top:12px;font-size:15px}
+.fl .tm{display:flex;justify-content:space-between;gap:10px;margin-top:12px;font-size:15px;font-variant-numeric:tabular-nums}
 .fl .tm span{white-space:nowrap}
 .flnote{margin-top:14px;font-size:15px;color:var(--mute);max-width:80ch}
-.maps{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;margin-top:24px}
-.mapbox{background:var(--card);border:1px solid var(--rule);border-radius:22px;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
-.mapbox h3{font-size:16px;font-family:Onest,sans-serif;font-weight:700;letter-spacing:0;padding:14px 16px 0}
-.fig{position:relative;min-height:420px}
-.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-.fig svg text{font:13px Onest,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px}
-.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.legend a{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;min-height:44px;border-radius:999px;background:var(--card);border:1px solid var(--rule);text-decoration:none;font-size:14px}
-.legend i{width:12px;height:12px;border-radius:50%;background:var(--c);flex:none}
-.changes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px;margin-top:24px}
-.changes .note{font-size:15px}
-.changes .note b{font-family:Unbounded,sans-serif;font-weight:500;font-size:14px}
-.tl{position:relative;margin-top:28px}
+
+/* days */
+.tl{position:relative;margin-top:8px}
 .tl>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .tl>svg path{fill:none;stroke:var(--line);stroke-width:2.5;stroke-linecap:round}
 .tl>svg path.ride{stroke-dasharray:2 9;stroke-width:3}
-.day{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);row-gap:22px;padding-block:44px 20px}
-.dh{display:contents}
-.badge-row{grid-column:1/-1;display:flex;justify-content:center;padding-top:40px}
-.badge{position:relative;z-index:1;background:var(--bg);border:1.5px solid var(--line);border-radius:999px;padding:8px 18px;font-size:13px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
-.badge .dot{position:absolute;left:50%;top:-1px;width:1px;height:1px}
-.dtitle{grid-column:1;text-align:end;align-self:start}
-.dtitle h2{font-size:clamp(26px,3.6vw,40px)}
-.dtitle p{color:var(--mute);margin:10px 0 0 auto;max-width:44ch}
-.dtitle .acts{justify-content:flex-end;margin-top:14px}
-.photos{grid-column:3;display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
-.ph{margin:0;background:var(--card);padding:8px 8px 6px;border-radius:20px;box-shadow:0 1px 0 var(--rule),0 10px 24px rgba(0,0,0,.08);width:min(100%,260px);transform:rotate(var(--r,-2deg))}
-.ph:nth-child(2){--r:3deg;margin-top:28px}
-.ph:nth-child(3){--r:-1deg}
-.ph img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px}
-.ph figcaption{font-size:13px;color:var(--mute);padding:8px 8px 4px;line-height:1.3}
+.day{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);row-gap:24px;padding-top:clamp(56px,8vw,112px)}
+.stamp{grid-column:1/-1;position:relative;background:var(--c);color:var(--fg);border-radius:28px;padding:clamp(20px,3.4vw,40px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start;margin-bottom:56px}
+.stamp .num{position:absolute;right:clamp(16px,3vw,36px);top:clamp(4px,1vw,10px);font-family:Unbounded,sans-serif;font-weight:600;font-size:clamp(80px,13vw,150px);line-height:1;opacity:.16;pointer-events:none;letter-spacing:-.05em}
+.pill{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:7px 14px;font-size:14px;font-weight:700;background:var(--fg);color:var(--c);white-space:nowrap;justify-self:start}
+.stamp h2{font-size:clamp(30px,4.6vw,56px);margin-top:16px;position:relative}
+.stamp .sum{margin:14px 0 0;font-size:17px;max-width:48ch;opacity:.95}
+.stamp .acts{margin-top:20px}
+.stamp .btn{border-color:var(--fg);color:var(--fg)}
+.stamp .btn.main{background:var(--fg);color:var(--c)}
+.stamp .btn:hover{background:color-mix(in srgb,var(--fg) 14%,transparent)}.stamp .btn.main:hover{background:var(--fg);opacity:.9}
+.stamp .dot{position:absolute;bottom:-1px;left:50%;width:1px;height:1px}
+.dchg{margin-top:18px;display:flex;gap:10px;align-items:flex-start;font-size:15px;background:color-mix(in srgb,var(--fg) 12%,transparent);border-radius:14px;padding:12px 14px;max-width:56ch}
+.dchg svg{width:18px;height:18px;flex:none;margin-top:2px}
+.photos{display:flex;gap:12px;align-items:flex-start}
+.ph{margin:0;flex:1 1 0;max-width:280px}
+.ph img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;background:color-mix(in srgb,var(--fg) 15%,transparent)}
+.ph.v img{aspect-ratio:3/4}
+.ph figcaption{font-size:13px;padding:8px 2px 0;line-height:1.3;opacity:.9}
 .ph figcaption a{color:inherit}
+.photos .ph:nth-child(2){margin-top:32px}
 .daynote{grid-column:1/-1;max-width:760px;justify-self:center;width:100%;position:relative;z-index:1}
 .stop{grid-column:1;position:relative}
 @media(min-width:861px){.stop{grid-row:var(--row)/span 2}}
-.ph.v img{aspect-ratio:3/4}
 .stop.r{grid-column:3}
-.stop .pin{position:absolute;top:22px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--line);z-index:1}
-.stop.l .pin{right:-39px}
-.stop.r .pin{left:-39px}
-.card{background:var(--card);border:1px solid var(--rule);border-radius:22px;padding:18px 18px 16px}
-.top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
-.time{font-family:Unbounded,sans-serif;font-size:22px;white-space:nowrap}
-.st{font-size:13px;font-weight:700;border-radius:999px;padding:5px 12px;white-space:nowrap;border:1.5px solid currentColor}
+.stop .pin{position:absolute;top:24px;width:16px;height:16px;border-radius:50%;background:var(--c);border:3px solid var(--bg);box-shadow:0 0 0 2px var(--c);z-index:1}
+.stop.l .pin{right:-40px}
+.stop.r .pin{left:-40px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:22px;padding:18px 20px;box-shadow:0 1px 2px rgba(20,20,20,.04),0 8px 24px -12px rgba(20,20,20,.12)}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.time{font-family:Unbounded,sans-serif;font-size:22px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.st{font-size:13px;font-weight:700;border-radius:999px;padding:4px 11px;white-space:nowrap;border:1.5px solid currentColor}
 .st.ok{color:var(--ok)}.st.check{color:var(--check)}.st.risk{color:var(--risk)}
-.card h3{font-size:19px;margin-top:8px}
+.card h3{font-size:clamp(19px,1.9vw,22px);margin-top:10px}
 .addr{font-size:14px;color:var(--mute);margin-top:4px}
 .facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:12px 0 0;font-size:15px}
 .facts dt{color:var(--mute)}
 .facts dd{margin:0}
 .txt{margin:10px 0 0;font-size:15px}
+.chg{display:flex;gap:10px;align-items:flex-start;margin-top:12px;background:var(--chg);color:var(--chg-ink);border-radius:14px;padding:10px 12px;font-size:15px}
+.chg svg,.rain-h svg{width:18px;height:18px;flex:none;margin-top:2px}
+.chg b,.dchg b{font-weight:700}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;text-decoration:none;font-size:14px;font-weight:500;border:1.5px solid var(--line)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;text-decoration:none;font-size:15px;font-weight:500;border:1.5px solid var(--line);transition:background .2s,opacity .2s}
 .btn.main{background:var(--line);color:var(--bg)}
-.btn:hover{background:var(--chip)}.btn.main:hover{opacity:.85;background:var(--line)}
-.btn:focus-visible,.legend a:focus-visible,a:focus-visible{outline:3px solid var(--c,#2f6fd1);outline-offset:2px}
-.btn svg{width:16px;height:16px;flex:none}
+.btn:hover{background:var(--chip)}.btn.main:hover{opacity:.86;background:var(--line)}
+.btn svg{width:18px;height:18px;flex:none}
 .rain{margin-top:12px;font-size:15px}
+.rain-h{display:flex;gap:8px;align-items:flex-start;font-weight:700;margin-bottom:4px}
 .rain .acts{margin-top:10px}
-.rain .btn{min-height:40px;border-color:color-mix(in srgb,var(--c) 60%,transparent)}
+.rain .btn{min-height:44px;border-color:color-mix(in srgb,var(--c) 60%,transparent);font-size:14px}
 .budget{width:100%;border-collapse:collapse;margin-top:24px;font-size:15px}
 .budget th,.budget td{padding:10px 8px;border-bottom:1px solid var(--rule);text-align:start;vertical-align:top}
 .budget td.n,.budget th.n{text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -120,46 +135,39 @@ a.chip:hover{background:rgba(255,255,255,.28)}
 .srcs li{margin-bottom:6px;break-inside:avoid;overflow-wrap:anywhere}
 details{margin-top:18px;background:var(--card);border:1px solid var(--rule);border-radius:18px;padding:14px 18px}
 summary{cursor:pointer;font-weight:700;min-height:28px}
-footer{padding-block:40px;color:var(--mute);font-size:14px}
+footer{padding-block:48px;color:var(--mute);font-size:14px}
 @media(max-width:860px){
-.maps{grid-template-columns:minmax(0,1fr)}
-.fig.region{min-height:360px}
-.day{grid-template-columns:40px minmax(0,1fr);row-gap:18px;padding-top:28px}
-.badge-row{grid-column:2;justify-content:flex-start;padding-top:36px}
-.dtitle,.photos,.stop,.stop.r,.daynote{grid-column:2}
-.dtitle{text-align:start}.dtitle p{margin-left:0}.dtitle .acts{justify-content:flex-start}
-.stop.l .pin,.stop.r .pin{left:-34px;right:auto}
-.ph{width:calc(50% - 7px)}
-.badge .dot{left:-26px;top:50%}
+.day{grid-template-columns:40px minmax(0,1fr);row-gap:18px}
+.stamp{grid-template-columns:minmax(0,1fr);margin-bottom:40px}
+.stamp .dot{left:19px}
+.stop,.stop.r,.daynote{grid-column:2}
+.stop.l .pin,.stop.r .pin{left:-35px;right:auto}
 }
-@media(max-width:600px){.hero-box{min-height:560px;border-radius:22px}.hero-box::after{background:linear-gradient(180deg,rgba(10,14,12,.15) 0%,rgba(10,14,12,.55) 30%,rgba(10,14,12,.85) 100%)}.hero-route{display:none}.budget{font-size:14px}.time{font-size:20px}.ph:nth-child(2){margin-top:14px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.route-anim{animation:none!important}}
-.route-anim{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.4s ease-out .3s forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
+@media(max-width:600px){.photos{overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1 * clamp(20px,3.4vw,40px));padding-inline:clamp(20px,3.4vw,40px);scrollbar-width:none}.photos::-webkit-scrollbar{display:none}.ph{flex:0 0 74%;max-width:none;scroll-snap-align:start}.ph.v{flex-basis:56%}.photos .ph:nth-child(2){margin-top:0}.hero{padding-top:10px}.hero-box{min-height:540px;border-radius:22px}.stamp{border-radius:22px}.time{font-size:20px}.card{padding:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.stamp.solo{grid-template-columns:minmax(0,1fr)}
+@media(min-width:861px){.stamp:not(.solo) .num{display:none}}
+.stamp.solo>div:first-of-type{max-width:760px}
 </style>
 </head>
 <body>
 <header class="wrap hero">
  <div class="hero-box">
   <img src="img/hero.jpg" alt="Башни Петронас из парка KLCC">
-  <svg class="hero-route" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-   <path class="route-anim" d="M-20 300 C 120 200, 240 330, 360 250 S 500 80, 590 160 S 560 330, 700 290 S 930 110, 1010 160 S 1150 220, 1240 120" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" opacity=".92"/>
-   <g fill="#fff" stroke="#16181b" stroke-width="4"><circle cx="360" cy="250" r="18"/><circle cx="700" cy="290" r="18"/><circle cx="1010" cy="160" r="18"/></g>
-   <g fill="#e0475b"><circle cx="360" cy="250" r="7"/><circle cx="700" cy="290" r="7"/><circle cx="1010" cy="160" r="7"/></g>
-  </svg>
-  <a class="credit" id="heroCredit" href="#credits">Фото: Takeshi Aida, CC BY-SA 2.0</a>
+  <a class="credit" href="#credits">Фото: Takeshi Aida, CC BY-SA 2.0</a>
   <div class="hero-text">
-   <h1>Куала-Лумпур</h1>
-   <p class="hero-sub">9–17 декабря 2026 в городе, дорога 8 и 18 декабря. Каждое место проверено 6 декабря: часы в нужный день, цена, ссылка на карту.</p>
+   <h1>Куала-<wbr>Лумпур</h1>
+   <p class="hero-sub">9–17 декабря 2026 в городе, дорога 8 и 18 декабря. Каждое место проверено 6 декабря: часы в нужный день, цена, кнопка на карту и укрытие на случай дождя.</p>
    <div class="chips">
+    <span id="when"></span>
     <span class="chip">31° днём, 22° ночью</span>
     <span class="chip">грозы чаще после обеда</span>
-    <span class="chip">школьные каникулы весь декабрь</span>
     <a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=ibis%20Kuala%20Lumpur%20City%20Centre%2C%2032%20Jalan%20Yap%20Kwan%20Seng" target="_blank" rel="noopener">Отель: ibis KL City Centre</a>
    </div>
   </div>
  </div>
 </header>
+<nav class="daynav" aria-label="Дни поездки"><div class="dn-in" id="dayNav"></div></nav>
 
 <section class="wrap band" id="todo">
  <h2>Сделать до вылета</h2>
@@ -171,29 +179,15 @@ footer{padding-block:40px;color:var(--mute);font-size:14px}
  </div>
 </section>
 
-<section class="wrap band" id="flights" style="padding-top:0">
+<section class="wrap band" id="flights">
  <h2>Перелёты</h2>
  <div class="flights" id="flightList"></div>
  <p class="flnote">China Eastern, участки Шанхай ↔ Куала-Лумпур выполняет Shanghai Airlines. Один общий чемодан 23 кг, ручная кладь по 8 кг. На регистрации в Москве попросить бирку до KUL и оба посадочных, в KUL обратно бирку до SVO. Код брони и паспортные данные на эту страницу намеренно не вынесены.</p>
 </section>
 
-<section class="wrap band" id="map" style="padding-top:0">
- <h2>Маршрут по дням</h2>
- <p class="lead">Точки стоят по настоящим координатам. Цвет линии = день. Нажмите на день, чтобы перейти к расписанию; маршрут в Google Maps есть в начале каждого дня.</p>
- <div class="maps">
-  <div class="mapbox"><h3>Центр города</h3><div class="fig" id="mapCity"><svg role="img" aria-label="Карта центра Куала-Лумпура с маршрутами по дням"></svg></div></div>
-  <div class="mapbox"><h3>Поездки за город</h3><div class="fig region" id="mapRegion"><svg role="img" aria-label="Карта поездок: Гентинг, Бату-Кейвз, Путраджая"></svg></div></div>
- </div>
- <div class="legend" id="legend"></div>
-</section>
 
-<section class="wrap band" id="changes" style="padding-top:0">
- <h2>Что поменялось в плане</h2>
- <p class="lead">По сравнению с исходным документом. Причина каждого изменения в одном абзаце.</p>
- <div class="changes" id="changeList"></div>
-</section>
 
-<section class="wrap" id="plan">
+<section class="wrap band" id="plan">
  <h2>План по дням</h2>
  <p class="lead">Сплошная линия: пешком. Пунктир: Grab, метро или автобус. Под каждой уличной точкой пастельная заметка: куда уйти под крышу, если ливень.</p>
  <div class="tl" id="tl"><svg aria-hidden="true"></svg></div>
@@ -206,104 +200,104 @@ footer{padding-block:40px;color:var(--mute);font-size:14px}
  <p class="flnote">Grab на двоих не входит в сумму: из аэропорта RM65–100, по городу обычно RM8–20 за поездку, дороже в дождь и час пик.</p>
 </section>
 
-<section class="wrap band" id="sources" style="padding-top:0">
+<section class="wrap band" id="sources">
  <h2>Источники</h2>
  <p class="lead">Где нет официального сайта, взяты свежие путеводители и новости 2025–2026. Пометка «уточнить» значит, что свежего официального подтверждения нет.</p>
  <details><summary>Все источники по местам</summary><ol class="srcs" id="srcList"></ol></details>
- <details id="credits"><summary>Авторы фотографий</summary><ol class="srcs" id="creditList"></ol></details>
+ <details id="credits"><summary>Авторы фотографий и лицензии</summary><ol class="srcs" id="creditList"></ol></details>
 </section>
 <footer class="wrap">План проверен 6 декабря 2026. Часы и цены могут меняться: в день визита сверяйтесь с Google Maps по ссылке у места.</footer>
 
 <script>
 {
 const DAYS=[
-{id:"d9",date:"8–9 дек",wd:"вт–ср",title:"Дорога и прилёт",c:"#7b8794",p:"light-dark(#eceff2,#24292e)",photos:[],sum:"Москва → Шанхай → Куала-Лумпур. Вечером только дорога до отеля и ужин рядом.",
+{id:"d9",ch:"Школьные каникулы весь декабрь: у пещер и в Гентинге людно. Для каждой уличной точки добавлено укрытие рядом.",date:"8–9 дек",wd:"вт–ср",title:"Дорога и прилёт",c:"#7b8794",p:"light-dark(#eceff2,#24292e)",photos:[],sum:"Москва → Шанхай → Куала-Лумпур. Вечером только дорога до отеля и ужин рядом.",
 stops:[
 {t:"19:10",n:"Вылет MU592 из Шереметьево",a:"Терминал C, Шереметьево",h:"в аэропорт к 15:40–16:10",p:"по билету",st:"ok",q:"Sheremetyevo Airport Terminal C",x:"Попросить бирку до KUL и посадочные на оба рейса. Если на бирке PVG, уточнить у старшего сотрудника, как багаж передадут без выхода из транзитной зоны."},
 {t:"08:55",n:"Пересадка в Пудуне, 4 ч 35 мин",a:"Shanghai Pudong, Terminal 1",h:"9 дек, 08:55 → 13:30",p:"",st:"ok",q:"Shanghai Pudong International Airport Terminal 1",ride:1,x:"Идти по International Transfer. Если второго посадочного нет, к трансферной стойке China Eastern до паспортного контроля.",u:"https://en.nia.gov.cn/n147418/n147463/c183412/content.html",ul:"Правило 24 ч"},
 {t:"19:05",n:"Прилёт MU8651 в KLIA Terminal 1",a:"KLIA Terminal 1, Sepang",h:"граница, багаж, таможня ≈1 ч",p:"",st:"ok",q:"KLIA Terminal 1",ride:1,x:"Приготовить паспорт, подтверждение MDAC, адрес отеля и обратный билет."},
 {t:"20:15",n:"Grab до ibis",a:"32 Jalan Yap Kwan Seng, 50450 Kuala Lumpur",h:"≈50–60 мин",p:"RM65–100 за машину",st:"ok",q:"ibis Kuala Lumpur City Centre, 32 Jalan Yap Kwan Seng",ride:1,c:[3.1597,101.717],u:"https://www.grab.com/global/airport-rides/kuala-lumpur-international-airport",ul:"Grab в аэропорту",x:"Дверь посадки показывает приложение (уровень 1). Запасной вариант: KLIA Ekspres RM55 до KL Sentral и LRT до KLCC. Заселение с 15:00, выезд до 12:00.",src:["https://all.accor.com/hotel/8732/index.en.shtml"]}
 ]},
-{id:"d10",date:"10 дек",wd:"четверг",title:"Чайнатаун и старый город",c:"#e0475b",p:"light-dark(#fde4e7,#3a2026)",photos:["kwai","merdeka","petaling"],sum:"Всё в одном районе, пешком. Утром завтрак и переулки, в жару ТЦ и галереи, вечером площадь и синий бассейн у мечети.",
+{id:"d10",ch:"Новый порядок без возвратов: Чайнатаун, 118 Mall в жару, Мердека, ужин, Blue Pool.",date:"10 дек",wd:"четверг",title:"Чайнатаун и старый город",c:"#e0475b",p:"light-dark(#fde4e7,#3a2026)",photos:["kwai","merdeka","petaling"],sum:"Всё в одном районе, пешком. Утром завтрак и переулки, в жару ТЦ и галереи, вечером площадь и синий бассейн у мечети.",
 stops:[
-{t:"08:00",n:"Станция LRT KLCC",q:"KLCC LRT station",a:"Jalan Ampang, 50088 Kuala Lumpur",h:"поезда ≈06:00–24:00",p:"карта Touch 'n Go RM10 + пополнение RM30–40",st:"ok",c:[3.1588,101.7135],u:"https://myrapid.com.my/",ul:"Rapid KL",x:"От отеля 10 мин пешком. Карту купить на стойке Customer Service, турники принимают и бесконтактную банковскую карту. Линия Kelana Jaya до Pasar Seni, ≈10 мин.",src:["https://myrapid.com.my/resources/faqs/"]},
+{t:"08:00",n:"Станция LRT KLCC",ch:"Начинаем сразу в Чайнатауне, а не у Suria: Suria открывается только в 10:00, а Ho Kow закрывается в 14:30.",q:"KLCC LRT station",a:"Jalan Ampang, 50088 Kuala Lumpur",h:"поезда ≈06:00–24:00",p:"карта Touch 'n Go RM10 + пополнение RM30–40",st:"ok",c:[3.1588,101.7135],u:"https://myrapid.com.my/",ul:"Rapid KL",x:"От отеля 10 мин пешком. Карту купить на стойке Customer Service, турники принимают и бесконтактную банковскую карту. Линия Kelana Jaya до Pasar Seni, ≈10 мин.",src:["https://myrapid.com.my/resources/faqs/"]},
 {t:"08:35",n:"Ho Kow Hainam Kopitiam",a:"1 Jalan Balai Polis, 50000 Kuala Lumpur",h:"вт–пт 07:30–14:30, пн выходной",p:"≈RM20–35 на человека",st:"ok",ride:1,c:[3.144,101.6977],u:"https://www.timeout.com/kuala-lumpur/restaurants/ho-kow-hainam",ul:"Time Out",x:"Кофе kopi и тост с кая. До 09:00 очередь короче всего."},
 {t:"09:30",n:"Kwai Chai Hong",a:"Lorong Panggung, 50000 Kuala Lumpur",h:"ежедневно 09:00–24:00",p:"бесплатно",st:"ok",out:1,c:[3.1446,101.6979],u:"https://www.kwaichaihong.com",ul:"Сайт",x:"Переулок с росписями за соседними домами, хватит 20 минут.",rain:{n:"Central Market",a:"Jalan Hang Kasturi, 50050 Kuala Lumpur",x:"5–7 мин пешком, 10:00–22:00, лавки ремёсел и еда под крышей."}},
 {t:"10:00",n:"Sin Sze Si Ya Temple",a:"113A Jalan Tun H S Lee, 50000 Kuala Lumpur",h:"≈07:00–17:00",p:"бесплатно, пожертвование по желанию",st:"ok",c:[3.1458,101.6969],u:"https://www.timeout.com/kuala-lumpur/things-to-do/sin-sze-si-ya-temple",ul:"Time Out",x:"Вход через узкий проход между домами. Плечи и колени закрыты, без вспышки."},
 {t:"10:30",n:"Petaling Street",a:"Jalan Petaling, 50000 Kuala Lumpur",h:"лавки ≈10:00–22:00, оживает к вечеру",p:"вход свободный",st:"ok",out:1,c:[3.1438,101.6985],x:"Утром тихо, лавки открываются. Основная улица под навесом. Вечером вернёмся сюда на ужин.",src:["https://www.malaysia-traveller.com/Petaling-Street.html"],rain:{n:"Central Market",a:"Jalan Hang Kasturi, 50050 Kuala Lumpur",x:"5 мин пешком, до 22:00."}},
 {t:"11:15",n:"Central Market (Pasar Seni)",a:"Jalan Hang Kasturi, 50050 Kuala Lumpur",h:"ежедневно 10:00–22:00",p:"вход свободный",st:"ok",c:[3.1456,101.6955],u:"https://www.centralmarket.com.my/",ul:"Сайт",x:"Обмен валюты здесь выгоднее, чем в ТЦ у башен, взять паспорт. С 11 декабря в рынке фестиваль Koboi Kota."},
 {t:"12:45",n:"118 Mall",a:"Jalan Hang Jebat, 50150 Kuala Lumpur",h:"≈10:00–22:00, сайт ТЦ часов не даёт",p:"вход свободный",st:"check",ride:1,c:[3.1419,101.7006],u:"https://118mall-kl.com/getting-here/",ul:"Как добраться",x:"MRT Pasar Seni → Merdeka, одна остановка. Из станции крытый переход и эскалатор прямо на этаж LG, 3 мин. Открыт с 1 ноября 2026, работает около половины магазинов. Обед здесь. Смотровая The View at 118 откроется только 15 декабря.",src:["https://www.therakyatpost.com/news/malaysia/2026/11/02/118-mall-opens-with-big-brands-a-cave-themed-washroom-and-half-the-units-yet-to-open/"]},
-{t:"14:30",n:"Masjid Jamek Sultan Abdul Samad",a:"Jalan Tun Perak, 50050 Kuala Lumpur",h:"туристам ≈10:00–12:30 и 14:30–16:00, если пускают",p:"бесплатно, халат и платок выдают",st:"risk",ride:1,out:1,c:[3.1491,101.6958],x:"Grab 8–10 мин. В 2026 идёт реставрация, по свежему путеводителю вход туристам временно закрыт. Смотрим снаружи с набережной, заходим только если ворота открыты.",src:["https://www.kosmo.com.my/2026/07/17/masjid-jadi-tarikan-sempena-tahun-melawat-malaysia-2026-zulkifli/","https://www.lonelyplanet.com/points-of-interest/masjid-jamek-sultan-abdul-samad/390517"],rain:{n:"Sultan Abdul Samad Building",a:"Jalan Raja, 50050 Kuala Lumpur",x:"3 мин пешком, галереи до 18:00."}},
-{t:"15:15",n:"Sultan Abdul Samad Building внутри",q:"Bangunan Sultan Abdul Samad, Jalan Raja, Kuala Lumpur",a:"Jalan Raja, 50050 Kuala Lumpur",h:"ежедневно 09:00–18:00",p:"в феврале 2026 бесплатно, на месте уточнить",st:"ok",c:[3.1486,101.6941],x:"После реставрации открыт с 2 февраля 2026: галереи об истории города, инфоцентр, кафе. В исходном плане был только фасад.",u:"https://says.com/my/lifestyle/kls-iconic-sultan-abdul-samad-building-reopens-to-the-public",ul:"Новость о открытии",src:["https://www.khazanah.com.my/khazanah-nasional-hits-another-milestone-with-the-completion-of-the-restoration-of-sultan-abdul-samad-building/"]},
+{t:"14:30",n:"Masjid Jamek Sultan Abdul Samad",ch:"Мечеть на реставрации, вход туристам под вопросом, поэтому смотрим снаружи.",a:"Jalan Tun Perak, 50050 Kuala Lumpur",h:"туристам ≈10:00–12:30 и 14:30–16:00, если пускают",p:"бесплатно, халат и платок выдают",st:"risk",ride:1,out:1,c:[3.1491,101.6958],x:"Grab 8–10 мин. В 2026 идёт реставрация, по свежему путеводителю вход туристам временно закрыт. Смотрим снаружи с набережной, заходим только если ворота открыты.",src:["https://www.kosmo.com.my/2026/07/17/masjid-jadi-tarikan-sempena-tahun-melawat-malaysia-2026-zulkifli/","https://www.lonelyplanet.com/points-of-interest/masjid-jamek-sultan-abdul-samad/390517"],rain:{n:"Sultan Abdul Samad Building",a:"Jalan Raja, 50050 Kuala Lumpur",x:"3 мин пешком, галереи до 18:00."}},
+{t:"15:15",n:"Sultan Abdul Samad Building внутри",ch:"Новая точка: здание открыто после реставрации с февраля 2026, в исходном плане был только фасад.",q:"Bangunan Sultan Abdul Samad, Jalan Raja, Kuala Lumpur",a:"Jalan Raja, 50050 Kuala Lumpur",h:"ежедневно 09:00–18:00",p:"в феврале 2026 бесплатно, на месте уточнить",st:"ok",c:[3.1486,101.6941],x:"После реставрации открыт с 2 февраля 2026: галереи об истории города, инфоцентр, кафе. В исходном плане был только фасад.",u:"https://says.com/my/lifestyle/kls-iconic-sultan-abdul-samad-building-reopens-to-the-public",ul:"Новость о открытии",src:["https://www.khazanah.com.my/khazanah-nasional-hits-another-milestone-with-the-completion-of-the-restoration-of-sultan-abdul-samad-building/"]},
 {t:"17:00",n:"Merdeka Square",a:"Jalan Raja, 50050 Kuala Lumpur",h:"круглосуточно",p:"бесплатно",st:"ok",out:1,c:[3.1478,101.6934],x:"Жара спадает, свет мягкий, лучший вид на фасад здания султана.",rain:{n:"Sultan Abdul Samad Building",a:"Jalan Raja, 50050 Kuala Lumpur",x:"Через дорогу, открыт до 18:00. После 18:00 в Central Market."}},
 {t:"18:00",n:"Ужин на Petaling Street",q:"Petaling Street Market, Kuala Lumpur",a:"Jalan Petaling, 50000 Kuala Lumpur",h:"вечером самый разгар",p:"уличная еда ≈RM15–40, хого ≈RM50–100",st:"ok",c:[3.1438,101.6985],x:"10 мин пешком от площади. Улица под навесом, ресторанчики с крышей.",src:["https://www.malaysia-traveller.com/Petaling-Street.html"]},
 {t:"19:30",n:"River of Life, Blue Pool",a:"Lebuh Pasar Besar, 50050 Kuala Lumpur",h:"синяя подсветка после заката (≈19:15), туман примерно раз в 15 мин",p:"бесплатно",st:"check",out:1,c:[3.1488,101.6962],x:"Официального расписания на 2026 нет. Лучший вид с моста на Lebuh Pasar Besar. Обратно LRT Masjid Jamek → KLCC и 10 мин пешком.",src:["https://www.thestar.com.my/metro/community/2017/08/30/a-blue-waterfront-for-kl-launch-of-masjid-jamek-fountain-marks-completion-of-first-phase-of-rol-proj"],rain:{n:"Central Market",a:"Jalan Hang Kasturi, 50050 Kuala Lumpur",x:"7–8 мин пешком, открыт до 22:00."}}
 ]},
 {id:"d11",date:"11 дек",wd:"пятница",title:"Пещеры утром, башни вечером",c:"#0f8b8d",p:"light-dark(#dcf3f1,#17312f)",photos:["batu","towers"],sum:"В Селангоре праздник (день рождения султана), у пещер будет людно: выезжаем рано. Днём отдых, вечером парк, башни и музыкальный фонтан.",
 stops:[
-{t:"07:00",n:"Kedai Kopi Mee Bon, димсам",q:"Kedai Kopi Mee Bon, 491 Jalan Ipoh, Kuala Lumpur",a:"491 Batu 3, Jalan Ipoh, 51200 Kuala Lumpur",h:"≈06:30–14:00, проверить вечером накануне",p:"≈RM20–35",st:"check",ride:1,out:1,c:[3.1805,101.688],x:"Grab ≈15 мин. Старый копитиам с димсамом, столы под деревьями, к 10:00 многое разбирают. Адрес 491, не 493 как в исходнике.",src:["https://wanderlog.com/place/details/4647307/kedai-kopi-mee-bon"],rain:{n:"Restoran Dai Sam Yun",a:"455 Batu 3, Jalan Ipoh, 51200 Kuala Lumpur",x:"Димсам под крышей, через несколько домов."}},
-{t:"08:00",n:"Batu Caves",a:"Gombak, 68100 Batu Caves, Selangor",h:"Temple Cave ≈06:00–21:00, Ramayana Cave 09:00–18:30",p:"Temple Cave бесплатно, Ramayana RM5, Cave Villa RM15",st:"ok",ride:1,out:1,c:[3.2375,101.684],u:"https://www.visitselangor.com/?p=27",ul:"Visit Selangor",x:"272 ступени. Плечи и колени закрыты, саронг напрокат внизу ≈RM5–15. Еду и пакеты держать закрытыми от обезьян. До 09:00, пока нет праздничной толпы.",src:["https://www.officeholidays.com/holidays/malaysia/birthday-of-the-sultan-of-selangor"],rain:{n:"Ramayana Cave",a:"Batu Caves, 68100 Selangor",x:"У подножия, под крышей, RM5. В ливень подъём пропустить и ехать сразу в Royal Selangor."}},
-{t:"10:30",n:"Royal Selangor Visitor Centre",a:"4 Jalan Usahawan 6, Setapak Jaya, 53300 Kuala Lumpur",h:"ежедневно 09:00–17:00, в праздники тоже",p:"вход и экскурсия бесплатно, мастер-класс RM80",st:"ok",ride:1,c:[3.2025,101.728],u:"https://visitorcentre.royalselangor.com/",ul:"Сайт и запись",x:"Grab ≈20 мин. Музей олова и фабрика под крышей. Слот экскурсии лучше взять заранее на plan.royalselangor.com. В исходнике был только запасным вариантом."},
+{t:"07:00",n:"Kedai Kopi Mee Bon, димсам",ch:"Стал завтраком. Адрес исправлен: 491, не 493.",q:"Kedai Kopi Mee Bon, 491 Jalan Ipoh, Kuala Lumpur",a:"491 Batu 3, Jalan Ipoh, 51200 Kuala Lumpur",h:"≈06:30–14:00, проверить вечером накануне",p:"≈RM20–35",st:"check",ride:1,out:1,c:[3.1805,101.688],x:"Grab ≈15 мин. Старый копитиам с димсамом, столы под деревьями, к 10:00 многое разбирают. Адрес 491, не 493 как в исходнике.",src:["https://wanderlog.com/place/details/4647307/kedai-kopi-mee-bon"],rain:{n:"Restoran Dai Sam Yun",a:"455 Batu 3, Jalan Ipoh, 51200 Kuala Lumpur",x:"Димсам под крышей, через несколько домов."}},
+{t:"08:00",n:"Batu Caves",ch:"В Селангоре праздник, поэтому пещеры до 09:00, пока нет толпы.",a:"Gombak, 68100 Batu Caves, Selangor",h:"Temple Cave ≈06:00–21:00, Ramayana Cave 09:00–18:30",p:"Temple Cave бесплатно, Ramayana RM5, Cave Villa RM15",st:"ok",ride:1,out:1,c:[3.2375,101.684],u:"https://www.visitselangor.com/?p=27",ul:"Visit Selangor",x:"272 ступени. Плечи и колени закрыты, саронг напрокат внизу ≈RM5–15. Еду и пакеты держать закрытыми от обезьян. До 09:00, пока нет праздничной толпы.",src:["https://www.officeholidays.com/holidays/malaysia/birthday-of-the-sultan-of-selangor"],rain:{n:"Ramayana Cave",a:"Batu Caves, 68100 Selangor",x:"У подножия, под крышей, RM5. В ливень подъём пропустить и ехать сразу в Royal Selangor."}},
+{t:"10:30",n:"Royal Selangor Visitor Centre",ch:"Был запасным вариантом, стал основной точкой.",a:"4 Jalan Usahawan 6, Setapak Jaya, 53300 Kuala Lumpur",h:"ежедневно 09:00–17:00, в праздники тоже",p:"вход и экскурсия бесплатно, мастер-класс RM80",st:"ok",ride:1,c:[3.2025,101.728],u:"https://visitorcentre.royalselangor.com/",ul:"Сайт и запись",x:"Grab ≈20 мин. Музей олова и фабрика под крышей. Слот экскурсии лучше взять заранее на plan.royalselangor.com. В исходнике был только запасным вариантом."},
 {t:"12:30",n:"103 Coffee",a:"9 Jalan Yap Ah Shak, Chow Kit, 50300 Kuala Lumpur",h:"≈08:00–21:00 (данные 2022 года)",p:"кофе RM14–19, бранч RM14–40",st:"check",ride:1,c:[3.166,101.6985],x:"Grab 15–20 мин. Обед в самую жару. Пятничная молитва 12:15–14:45 на это кафе не влияет.",src:["https://www.malaysianflavours.com/?p=28742"]},
 {t:"14:00",n:"Отдых в отеле",a:"32 Jalan Yap Kwan Seng, 50450 Kuala Lumpur",h:"",p:"",st:"ok",ride:1,c:[3.1597,101.717],q:"ibis Kuala Lumpur City Centre, 32 Jalan Yap Kwan Seng",x:"Grab ≈10 мин. Самые жаркие и грозовые часы переждать в номере."},
 {t:"16:30",n:"KLCC Park",a:"Kuala Lumpur City Centre, 50088 Kuala Lumpur",h:"≈07:00–22:00",p:"бесплатно",st:"ok",out:1,c:[3.1545,101.714],x:"10 мин пешком от отеля. Дорожки к озеру и лучший ракурс на башни.",rain:{n:"Suria KLCC",a:"Kuala Lumpur City Centre, 50088 Kuala Lumpur",x:"2 мин, 10:00–22:00, магазины и фуд-корт."}},
 {t:"17:15",n:"Petronas Twin Towers",a:"Kuala Lumpur City Centre, 50088 Kuala Lumpur",h:"снаружи всегда; Skybridge вт–вс 09:00–21:00, в пн закрыт",p:"снаружи бесплатно; Skybridge ≈RM128–165 у перепродавцов",st:"ok",out:1,c:[3.1578,101.7119],u:"https://www.petronastwintowers.com.my/",ul:"Сайт башен",x:"По желанию слот на Skybridge около 17:30–18:30, брать заранее. Официальный сайт у нас открылся с ошибкой сертификата, цену сверить там.",src:["https://www.timeout.com/kuala-lumpur/things-to-do/twin-towers-skybridge"],rain:{n:"Suria KLCC",a:"Kuala Lumpur City Centre, 50088 Kuala Lumpur",x:"У подножия башен."}},
-{t:"18:30",n:"Ужин в Suria KLCC",q:"Suria KLCC",a:"Suria KLCC, 50088 Kuala Lumpur",h:"10:00–22:00",p:"≈RM30–60",st:"check",c:[3.158,101.7123],u:"https://www.suriaklcc.com.my/",ul:"Сайт ТЦ",x:"Le Shrimp на 2 этаже (Lot 256) свежими источниками не подтверждён. Если его нет: Madam Kwan's или Little Penang Kafe, 4 этаж."},
+{t:"18:30",n:"Ужин в Suria KLCC",ch:"Le Shrimp свежими источниками не подтверждён, добавлены запасные рестораны.",q:"Suria KLCC",a:"Suria KLCC, 50088 Kuala Lumpur",h:"10:00–22:00",p:"≈RM30–60",st:"check",c:[3.158,101.7123],u:"https://www.suriaklcc.com.my/",ul:"Сайт ТЦ",x:"Le Shrimp на 2 этаже (Lot 256) свежими источниками не подтверждён. Если его нет: Madam Kwan's или Little Penang Kafe, 4 этаж."},
 {t:"20:00",n:"Lake Symphony",a:"Esplanade, KLCC Park, 50088 Kuala Lumpur",h:"шоу ≈20:00, 21:00, 22:00, по 10 мин",p:"бесплатно",st:"check",out:1,c:[3.156,101.713],x:"Официального расписания на 2026 нет, встать на Эспланаде к 19:50. Время может сдвинуться из-за азана. До отеля 10 мин пешком.",src:["https://www.thestar.com.my/metro/metro-news/2023/12/29/water-feature-in-city-centre"],rain:{n:"Suria KLCC",a:"Kuala Lumpur City Centre, 50088 Kuala Lumpur",x:"1–3 мин, смотреть из окон ресторанов со стороны парка."}}
 ]},
 {id:"d12",date:"12 дек",wd:"суббота",title:"Лес на холме и кварталы TRX",c:"#2f6fd1",p:"light-dark(#e1ebfb,#1b2840)",photos:["m118","trx"],sum:"Утром лес и башня, пока сухо. Днём крытые ТЦ, вечером уличная еда и выставка у KLCC. Первый вечер BTS: в метро и на Букит-Бинтанг людно.",
 stops:[
-{t:"08:30",n:"KL Forest Eco Park",a:"Lot 240, Jalan Raja Chulan, 50250 Kuala Lumpur",h:"≈08:00–16:30, по пятницам закрыт",p:"RM40 иностранец, наличные",st:"ok",ride:1,out:1,c:[3.1515,101.706],x:"Grab ≈10 мин. Подвесные мосты входят в билет. О ремонте в 2026 новостей нет, но после сильного дождя тропы закрывают. Офис +603 2020 1606.",u:"https://www.timeout.com/kuala-lumpur/attractions/kl-forest-eco-park",ul:"Time Out",src:["https://rollinggrace.com/2026/04/03/kl-forest-eco-park-canopy-walk/"],rain:{n:"KL Tower, Observation Deck",a:"2 Jalan Punchak, 50250 Kuala Lumpur",x:"5 мин пешком, закрытый зал, 09:00–22:00."}},
-{t:"10:30",n:"KL Tower (Menara KL)",a:"2 Jalan Punchak, off Jalan P. Ramlee, 50250 Kuala Lumpur",h:"09:00–22:00",p:"Observation Deck RM80, Sky Deck со Sky Box RM140",st:"ok",c:[3.1528,101.7038],u:"https://kltower.com.my/",ul:"Билеты",x:"Открытый Sky Deck закрывают в дождь, поэтому утром. С апреля 2025 оператор LSH Service Master, цены для иностранцев выросли.",src:["https://www.edgeprop.my/content/1912373/kl-tower-reopen-tomorrow-after-restoration-works"]},
-{t:"12:30",n:"The Exchange TRX",a:"Persiaran TRX, 55188 Kuala Lumpur",h:"10:00–22:00",p:"вход свободный",st:"ok",ride:1,c:[3.142,101.719],u:"https://www.theexchange.my/",ul:"Сайт",x:"Grab 10–15 мин. The Godown из исходника убран: событий на 12 декабря нет."},
+{t:"08:30",n:"KL Forest Eco Park",ch:"Цена уточнена: RM40 для иностранца.",a:"Lot 240, Jalan Raja Chulan, 50250 Kuala Lumpur",h:"≈08:00–16:30, по пятницам закрыт",p:"RM40 иностранец, наличные",st:"ok",ride:1,out:1,c:[3.1515,101.706],x:"Grab ≈10 мин. Подвесные мосты входят в билет. О ремонте в 2026 новостей нет, но после сильного дождя тропы закрывают. Офис +603 2020 1606.",u:"https://www.timeout.com/kuala-lumpur/attractions/kl-forest-eco-park",ul:"Time Out",src:["https://rollinggrace.com/2026/04/03/kl-forest-eco-park-canopy-walk/"],rain:{n:"KL Tower, Observation Deck",a:"2 Jalan Punchak, 50250 Kuala Lumpur",x:"5 мин пешком, закрытый зал, 09:00–22:00."}},
+{t:"10:30",n:"KL Tower (Menara KL)",ch:"Цены уточнены: RM80 и RM140, с 2025 года новый оператор.",a:"2 Jalan Punchak, off Jalan P. Ramlee, 50250 Kuala Lumpur",h:"09:00–22:00",p:"Observation Deck RM80, Sky Deck со Sky Box RM140",st:"ok",c:[3.1528,101.7038],u:"https://kltower.com.my/",ul:"Билеты",x:"Открытый Sky Deck закрывают в дождь, поэтому утром. С апреля 2025 оператор LSH Service Master, цены для иностранцев выросли.",src:["https://www.edgeprop.my/content/1912373/kl-tower-reopen-tomorrow-after-restoration-works"]},
+{t:"12:30",n:"The Exchange TRX",a:"Persiaran TRX, 55188 Kuala Lumpur",h:"10:00–22:00",ch:"The Godown убран: на 12 декабря там нет событий.",p:"вход свободный",st:"ok",ride:1,c:[3.142,101.719],u:"https://www.theexchange.my/",ul:"Сайт",x:"Grab 10–15 мин. The Godown из исходника убран: событий на 12 декабря нет."},
 {t:"12:45",n:"OGA Tea & Dessert",a:"The Exchange TRX, 55188 Kuala Lumpur",h:"10:00–22:00",p:"≈RM18–35 за напиток или десерт (оценка)",st:"ok",c:[3.142,101.719],u:"https://www.theexchange.my/dine/directory/oga",ul:"Страница в ТЦ",x:"Обед, чай ходзитя и матча-тирамису. Номер лота спросить у консьержа."},
 {t:"14:00",n:"TRX City Park",a:"Крыша The Exchange TRX, 55188 Kuala Lumpur",h:"часы не опубликованы, вход через ТЦ 10:00–22:00",p:"бесплатно",st:"check",out:1,c:[3.1415,101.7195],u:"https://theexchange.my/discover/trx-city-park",ul:"Сайт парка",x:"Подняться по указателям, только если сухо. Настил скользкий после дождя.",rain:{n:"The Exchange TRX",a:"Persiaran TRX, 55188 Kuala Lumpur",x:"Спуститься обратно в ТЦ."}},
 {t:"15:30",n:"Pavilion Kuala Lumpur",a:"168 Jalan Bukit Bintang, 55100 Kuala Lumpur",h:"10:00–22:00",p:"вход свободный",st:"ok",ride:1,c:[3.149,101.7134],u:"https://www.pavilion-kl.com/",ul:"Сайт",x:"MRT TRX → Bukit Bintang одна остановка или крытый переход 10–15 мин. Рядом в The Starhill BTS pop-up до 14 декабря, 10:00–22:00."},
 {t:"16:30",n:"CHAGEE",a:"Lot L6.43.00, Level 6, Pavilion Kuala Lumpur",h:"10:00–22:00",p:"чай с молоком ≈RM13–20",st:"ok",c:[3.149,101.7134],u:"https://chagee.com.my/store-locator/page/6",ul:"Адрес кафе",x:"Жасминовый чай с молоком. Большой флагман CHAGEE есть и в WOLO Bukit Bintang, 5 мин пешком."},
-{t:"18:00",n:"Jalan Alor",a:"Jalan Alor, Bukit Bintang, 50200 Kuala Lumpur",h:"≈17:00–02:00, по лавкам",p:"≈RM20–50 на человека",st:"ok",out:1,c:[3.1456,101.7087],x:"Уличная еда, 7 мин пешком от Pavilion. Многие ресторанчики со столами под крышей.",src:["https://www.timeout.com/kuala-lumpur/shopping/pavilion-kuala-lumpur"],rain:{n:"Фуд-корт Pavilion",a:"168 Jalan Bukit Bintang, 55100 Kuala Lumpur",q:"Pavilion Kuala Lumpur food court",x:"7 мин назад в ТЦ, до 22:00."}},
-{t:"20:00",n:"IMMERSIOx: Pasar Monkiddo",q:"Ombak KLCC, 20 Persiaran KLCC, Kuala Lumpur",a:"G-08, Ombak KLCC, 20 Persiaran KLCC, 50088 Kuala Lumpur",h:"ТЦ 10:00–22:00, часы выставки не опубликованы",p:"RM10",st:"check",ride:1,c:[3.156,101.7165],u:"https://ombakklcc.com.my/events/immersiox-pasar-monkiddo-by-filamen/",ul:"Страница выставки",x:"Grab 10 мин. Интерактивная выставка-«рынок», идёт 5 декабря – 31 января. В том же ТЦ бесплатная Galeri PETRONAS до 22:00. До отеля 10–15 мин пешком.",src:["https://www.thestar.com.my/lifestyle/culture/2026/09/11/public-programmes-activate-the-galeri-petronas-pop-up-at-ombak-klcc"]}
+{t:"18:00",n:"Jalan Alor",ch:"Добавлен ужин с уличной едой.",a:"Jalan Alor, Bukit Bintang, 50200 Kuala Lumpur",h:"≈17:00–02:00, по лавкам",p:"≈RM20–50 на человека",st:"ok",out:1,c:[3.1456,101.7087],x:"Уличная еда, 7 мин пешком от Pavilion. Многие ресторанчики со столами под крышей.",src:["https://www.timeout.com/kuala-lumpur/shopping/pavilion-kuala-lumpur"],rain:{n:"Фуд-корт Pavilion",a:"168 Jalan Bukit Bintang, 55100 Kuala Lumpur",q:"Pavilion Kuala Lumpur food court",x:"7 мин назад в ТЦ, до 22:00."}},
+{t:"20:00",n:"IMMERSIOx: Pasar Monkiddo",ch:"Выставка подтверждена в Ombak KLCC, рядом добавлена бесплатная Galeri PETRONAS.",q:"Ombak KLCC, 20 Persiaran KLCC, Kuala Lumpur",a:"G-08, Ombak KLCC, 20 Persiaran KLCC, 50088 Kuala Lumpur",h:"ТЦ 10:00–22:00, часы выставки не опубликованы",p:"RM10",st:"check",ride:1,c:[3.156,101.7165],u:"https://ombakklcc.com.my/events/immersiox-pasar-monkiddo-by-filamen/",ul:"Страница выставки",x:"Grab 10 мин. Интерактивная выставка-«рынок», идёт 5 декабря – 31 января. В том же ТЦ бесплатная Galeri PETRONAS до 22:00. До отеля 10–15 мин пешком.",src:["https://www.thestar.com.my/lifestyle/culture/2026/09/11/public-programmes-activate-the-galeri-petronas-pop-up-at-ombak-klcc"]}
 ]},
 {id:"d13",date:"13 дек",wd:"воскресенье",title:"Храм над городом и BTS",c:"#7a4fd6",p:"light-dark(#ece5fb,#2a2340)",photos:["theanhou"],sum:"Короткое утро на юге города, отдых, и рано на концерт: время ворот пока не объявлено.",
 stops:[
 {t:"07:30",n:"Taman Rimba Bukit Kerinchi",a:"off Jalan Pantai Dalam, 59200 Kuala Lumpur",h:"ежедневно 07:00–19:00",p:"бесплатно",st:"ok",ride:1,out:1,c:[3.115,101.669],q:"Taman Rimba Bukit Kerinchi Kuala Lumpur",u:"https://www.dbkl.gov.my/en/fasiliti-awam/taman-awam/taman-bukit-kerinchi",ul:"DBKL",x:"Grab 20–25 мин. Короткая прогулка, пока прохладно. Это городской парк KL, закрытие лесопарков Селангора его не касается.",rain:{n:"Mid Valley Megamall",a:"Lingkaran Syed Putra, 59200 Kuala Lumpur",x:"Grab 10–15 мин, 10:00–22:00. До открытия завтрак в кафе у входа."}},
-{t:"09:30",n:"Thean Hou Temple",a:"65 Persiaran Endah, off Jalan Syed Putra, 50460 Kuala Lumpur",h:"08:00–20:00",p:"бесплатно",st:"ok",ride:1,out:1,c:[3.1219,101.6876],u:"https://www.hainannet.com.my/?lang=en",ul:"Сайт храма",x:"Grab 10 мин. Залы под крышей, террасы открытые. Плечи и колени закрыть, в главном зале без обуви.",rain:{n:"Mid Valley Megamall",a:"Lingkaran Syed Putra, 59200 Kuala Lumpur",x:"Grab 10 мин, крытые кафе и магазины."}},
+{t:"09:30",n:"Thean Hou Temple",ch:"Сразу после Керинчи, без лишнего возврата в центр.",a:"65 Persiaran Endah, off Jalan Syed Putra, 50460 Kuala Lumpur",h:"08:00–20:00",p:"бесплатно",st:"ok",ride:1,out:1,c:[3.1219,101.6876],u:"https://www.hainannet.com.my/?lang=en",ul:"Сайт храма",x:"Grab 10 мин. Залы под крышей, террасы открытые. Плечи и колени закрыть, в главном зале без обуви.",rain:{n:"Mid Valley Megamall",a:"Lingkaran Syed Putra, 59200 Kuala Lumpur",x:"Grab 10 мин, крытые кафе и магазины."}},
 {t:"11:00",n:"Отдых и сборы на концерт",a:"32 Jalan Yap Kwan Seng, 50450 Kuala Lumpur",h:"",p:"",st:"ok",ride:1,c:[3.1597,101.717],q:"ibis Kuala Lumpur City Centre, 32 Jalan Yap Kwan Seng",x:"Grab ≈20 мин. Сумка маленькая, без стекла. Дождевик вместо зонта: зонты на стадион могут не пустить. Снимать только на телефон."},
-{t:"14:15",n:"LRT до Bukit Jalil",a:"Stesen LRT Bukit Jalil, 57000 Kuala Lumpur",h:"≈45–60 мин с очередями",p:"≈RM3–4",st:"ok",ride:1,c:[3.0581,101.6922],q:"Bukit Jalil LRT station",u:"https://myrapid.com.my/",ul:"Rapid KL",x:"KLCC → Masjid Jamek, там пересесть на линию Sri Petaling в сторону Putra Heights (с той же платформы ходит линия Ampang, смотреть табло). Если Live Nation объявит ворота раньше 15:00, выехать раньше."},
+{t:"14:15",n:"LRT до Bukit Jalil",ch:"Время ворот не объявлено: выезд в 14:15, проверить 11–12 декабря. Уточнены пересадка на Masjid Jamek и последний поезд.",a:"Stesen LRT Bukit Jalil, 57000 Kuala Lumpur",h:"≈45–60 мин с очередями",p:"≈RM3–4",st:"ok",ride:1,c:[3.0581,101.6922],q:"Bukit Jalil LRT station",u:"https://myrapid.com.my/",ul:"Rapid KL",x:"KLCC → Masjid Jamek, там пересесть на линию Sri Petaling в сторону Putra Heights (с той же платформы ходит линия Ampang, смотреть табло). Если Live Nation объявит ворота раньше 15:00, выехать раньше."},
 {t:"19:30",n:"BTS, TM Stadium Nasional",q:"TM Stadium Nasional, Bukit Jalil",a:"Jalan Barat, Bukit Jalil, 57000 Kuala Lumpur",h:"начало 19:30, ворота объявят в гайде Live Nation",p:"по вашим билетам",st:"ok",out:1,c:[3.0549,101.6914],u:"https://www.livenation.my/bts-world-tour-arirang-in-kuala-lumpur-kuala-lumpur-edp1675786",ul:"Live Nation",x:"Обратно: поздних поездов пока не объявили. На концерте The Weeknd в ноябре последняя посадка в Bukit Jalil была в 00:30, для пересадки раньше. Запасной вариант: 15 мин пешком до LRT Sri Petaling или Grab с официальной точки (дорого).",src:["https://www.malaymail.com/news/life/2026/11/02/the-weeknd-in-kl-last-train-schedules-interchange-cut-offs-and-parking-guide/241665","https://www.thestar.com.my/lifestyle/entertainment/2026/01/14/bts-to-hold-concert-in-kl-on-dec-12--13"],rain:{n:"Крыша над трибунами",a:"TM Stadium Nasional, Bukit Jalil",q:"TM Stadium Nasional Bukit Jalil",x:"Места сидячие под навесом. Дождевик с собой, после досмотра не выходить из билетной зоны."}}
 ]},
-{id:"d14",date:"14 дек",wd:"понедельник",title:"Птицы, музей и боулинг",c:"#2e9d55",p:"light-dark(#e2f4e7,#1f3326)",photos:["bird"],sum:"Понедельник: многие места закрыты, а эти открыты. Утром парк птиц, днём в жару музей, в грозу боулинг.",note:"ATV в Kemensah поставлен только запасным вариантом. 11 ноября Лесной департамент Селангора закрыл зоны водопадов в лесных резерватах до отдельного решения, с 16 ноября по 31 января закрыты эко-парки и походы. Package B (RM120, ≈1 ч) идёт к водопаду Batu Asah в резервате Kemensah. Если оператор письменно подтвердит маршрут на 14-е, утро можно заменить на ATV (09:00–18:00, только наличные, депозит 50%, с 16 лет). Kanching Falls закрыт.",noteLinks:[["Написать оператору","https://wa.me/60192448544"],["Пакеты ATV","https://www.atvadventurepark.com/packages.php"],["Новость о закрытии","https://www.nst.com.my/amp/news/regional/2026/11/1575720/selangor-shuts-waterfall-areas-over-safety-concerns"]],
+{id:"d14",ch:"ATV почти наверняка не работает, поэтому день по умолчанию без него.",date:"14 дек",wd:"понедельник",title:"Птицы, музей и боулинг",c:"#2e9d55",p:"light-dark(#e2f4e7,#1f3326)",photos:["bird"],sum:"Понедельник: многие места закрыты, а эти открыты. Утром парк птиц, днём в жару музей, в грозу боулинг.",note:"ATV в Kemensah поставлен только запасным вариантом. 11 ноября Лесной департамент Селангора закрыл зоны водопадов в лесных резерватах до отдельного решения, с 16 ноября по 31 января закрыты эко-парки и походы. Package B (RM120, ≈1 ч) идёт к водопаду Batu Asah в резервате Kemensah. Если оператор письменно подтвердит маршрут на 14-е, утро можно заменить на ATV (09:00–18:00, только наличные, депозит 50%, с 16 лет). Kanching Falls закрыт.",noteLinks:[["Написать оператору","https://wa.me/60192448544"],["Пакеты ATV","https://www.atvadventurepark.com/packages.php"],["Новость о закрытии","https://www.nst.com.my/amp/news/regional/2026/11/1575720/selangor-shuts-waterfall-areas-over-safety-concerns"]],
 stops:[
-{t:"09:00",n:"KL Bird Park",a:"920 Jalan Cenderawasih, Taman Tasik Perdana, 50480 Kuala Lumpur",h:"ежедневно 09:00–17:30",p:"RM90 взрослый без MyKad",st:"ok",ride:1,out:1,c:[3.143,101.688],u:"https://www.klbirdpark.com",ul:"Билеты",x:"Grab ≈15 мин. Кормление 10:30 и 11:30, шоу птиц в 12:30 в зоне 4. Сетка над парком пропускает дождь.",src:["https://www.klbirdpark.com/?p=1457"],rain:{n:"Islamic Arts Museum Malaysia",a:"Jalan Lembah Perdana, 50480 Kuala Lumpur",x:"10 мин пешком, 09:30–18:00, RM20."}},
+{t:"09:00",n:"KL Bird Park",ch:"Закрывается в 17:30, а не в 18:00.",a:"920 Jalan Cenderawasih, Taman Tasik Perdana, 50480 Kuala Lumpur",h:"ежедневно 09:00–17:30",p:"RM90 взрослый без MyKad",st:"ok",ride:1,out:1,c:[3.143,101.688],u:"https://www.klbirdpark.com",ul:"Билеты",x:"Grab ≈15 мин. Кормление 10:30 и 11:30, шоу птиц в 12:30 в зоне 4. Сетка над парком пропускает дождь.",src:["https://www.klbirdpark.com/?p=1457"],rain:{n:"Islamic Arts Museum Malaysia",a:"Jalan Lembah Perdana, 50480 Kuala Lumpur",x:"10 мин пешком, 09:30–18:00, RM20."}},
 {t:"12:45",n:"Islamic Arts Museum Malaysia",a:"Jalan Lembah Perdana, 50480 Kuala Lumpur",h:"ежедневно 09:30–18:00, в понедельник открыт",p:"RM20",st:"ok",c:[3.1418,101.6897],u:"https://iamm.org.my/visit-us",ul:"Сайт музея",x:"10 мин пешком. Обед в ресторане музея. До апреля 2027 выставка палестинской вышивки «Tatreez»."},
-{t:"14:30",n:"Perdana Botanical Garden",a:"Jalan Kebun Bunga, Tasik Perdana, 50480 Kuala Lumpur",h:"05:30–22:00 (новые часы с мая 2026)",p:"бесплатно",st:"ok",out:1,c:[3.145,101.685],x:"Короткая прогулка, если сухо: к трём часам часто начинается гроза.",src:["https://www.bernama.com/bm/news.php?id=2555013","https://www.timeout.com/kuala-lumpur/things-to-do/lake-gardens"],rain:{n:"Muzium Negara",a:"Jalan Damansara, 50566 Kuala Lumpur",x:"Grab 10 мин, 09:00–17:00 (вход до 16:30), RM5."}},
-{t:"15:30",n:"Ampang Superbowl",a:"Lot 05-106, Level 5, Berjaya Times Square, 1 Jalan Imbi, 55100 Kuala Lumpur",h:"пн 10:00–22:00",p:"до 16:00 RM10,50 за игру, после RM12,50; обувь ≈RM3–4",st:"ok",ride:1,c:[3.1425,101.7106],u:"https://berjayatimessquarekl.com",ul:"Сайт ТЦ",x:"Grab ≈15 мин. Первую игру начать до 16:00, так дешевле. Прайс 2024 года. Носки взять с собой. Ужин в этом же ТЦ, до отеля Grab 10 мин.",src:["https://hype.my/2024/411684/10-exciting-attractions-to-explore-in-berjaya-times-square-kuala-lumpur/"]}
+{t:"14:30",n:"Perdana Botanical Garden",ch:"Добавлен Muzium Negara на случай дождя.",a:"Jalan Kebun Bunga, Tasik Perdana, 50480 Kuala Lumpur",h:"05:30–22:00 (новые часы с мая 2026)",p:"бесплатно",st:"ok",out:1,c:[3.145,101.685],x:"Короткая прогулка, если сухо: к трём часам часто начинается гроза.",src:["https://www.bernama.com/bm/news.php?id=2555013","https://www.timeout.com/kuala-lumpur/things-to-do/lake-gardens"],rain:{n:"Muzium Negara",a:"Jalan Damansara, 50566 Kuala Lumpur",x:"Grab 10 мин, 09:00–17:00 (вход до 16:30), RM5."}},
+{t:"15:30",n:"Ampang Superbowl",ch:"Первая игра до 16:00: так дешевле.",a:"Lot 05-106, Level 5, Berjaya Times Square, 1 Jalan Imbi, 55100 Kuala Lumpur",h:"пн 10:00–22:00",p:"до 16:00 RM10,50 за игру, после RM12,50; обувь ≈RM3–4",st:"ok",ride:1,c:[3.1425,101.7106],u:"https://berjayatimessquarekl.com",ul:"Сайт ТЦ",x:"Grab ≈15 мин. Первую игру начать до 16:00, так дешевле. Прайс 2024 года. Носки взять с собой. Ужин в этом же ТЦ, до отеля Grab 10 мин.",src:["https://hype.my/2024/411684/10-exciting-attractions-to-explore-in-berjaya-times-square-kuala-lumpur/"]}
 ]},
 {id:"d15",date:"15 дек",wd:"вторник",title:"Розовая мечеть у озера",c:"#d6467e",p:"light-dark(#fbe3ee,#3a1f2c)",photos:["putra","botani"],sum:"Путраджая на метро. Сад до полудня, мечеть до 12:30, на лодке или под крышей в дождь, потом кафе и книжный в Сайберджае.",
 stops:[
 {t:"08:00",n:"MRT до Putrajaya Sentral",a:"Stesen MRT Ampang Park, 50450 Kuala Lumpur",h:"≈50–60 мин",p:"≈RM4–6",st:"ok",c:[3.16,101.719],q:"Ampang Park MRT station",u:"https://myrapid.com.my/bus-train/rapid-kl/mrt-putrajaya-line",ul:"Линия Putrajaya",x:"Проверить по карте, что ближе к отелю: Persiaran KLCC или Ampang Park. От Putrajaya Sentral Grab 10–15 мин."},
-{t:"09:30",n:"Taman Botani Putrajaya",a:"Lebuh Perdana Barat, Presint 1, 62000 Putrajaya",h:"вт–вс 06:30–19:00, пн закрыт; стойка 09:00–12:00 и 14:00–17:00",p:"вход бесплатно",st:"ok",ride:1,out:1,c:[2.944,101.683],u:"https://www.ppj.gov.my/second-page/waktu-operasi-taman",ul:"Часы PPj",x:"Внутри Taman Etnobotani (бамбук, имбирные, лекарственные растения), отдельного билета нет. Трамвай или велосипед брать до 12:00; по будням трамвай может не ходить.",src:["https://www.ppj.gov.my/second-menu/taman-botani-putrajaya-3"],rain:{n:"The Souq у мечети",a:"Masjid Putra, Presint 1, 62000 Putrajaya",q:"The Souq Putrajaya",x:"Grab 10 мин, торговая галерея под мечетью."}},
+{t:"09:30",n:"Taman Botani Putrajaya",ch:"Стойка закрыта 12:00–14:00, трамвай брать до полудня.",a:"Lebuh Perdana Barat, Presint 1, 62000 Putrajaya",h:"вт–вс 06:30–19:00, пн закрыт; стойка 09:00–12:00 и 14:00–17:00",p:"вход бесплатно",st:"ok",ride:1,out:1,c:[2.944,101.683],u:"https://www.ppj.gov.my/second-page/waktu-operasi-taman",ul:"Часы PPj",x:"Внутри Taman Etnobotani (бамбук, имбирные, лекарственные растения), отдельного билета нет. Трамвай или велосипед брать до 12:00; по будням трамвай может не ходить.",src:["https://www.ppj.gov.my/second-menu/taman-botani-putrajaya-3"],rain:{n:"The Souq у мечети",a:"Masjid Putra, Presint 1, 62000 Putrajaya",q:"The Souq Putrajaya",x:"Grab 10 мин, торговая галерея под мечетью."}},
 {t:"11:40",n:"Masjid Putra",a:"Persiaran Persekutuan, Presint 1, 62502 Putrajaya",h:"туристам 09:00–12:30, 14:00–16:00, 17:30–18:00 (сб–чт)",p:"бесплатно, халаты выдают",st:"ok",ride:1,c:[2.936,101.6895],u:"https://www.malaysia-traveller.com/putra-mosque.html",ul:"Путеводитель",x:"Grab 10 мин. Официальный сайт не открывается, часы из путеводителей. Руки и ноги закрыты, женщинам платок, обувь снять."},
 {t:"12:30",n:"The Souq, обед",a:"Нижний уровень Masjid Putra, Presint 1, 62000 Putrajaya",h:"≈10:00–18:00, проверить",p:"≈RM15–30",st:"check",c:[2.9355,101.6898],q:"The Souq Putrajaya",x:"Лавки и еда под мечетью, рядом причал."},
-{t:"13:15",n:"Cruise Tasik Putrajaya",a:"Jeti Putra, Jambatan Putra, Presint 1, 62000 Putrajaya",h:"пн–чт рейсы 10:00, 11:00, 12:00, 13:15, 15:45, 17:00, 18:45, по 45 мин",p:"≈RM50 (цена 2024 года)",st:"check",c:[2.935,101.6905],u:"https://www.cruisetasikputrajaya.com/day_cruise.html",ul:"Расписание",x:"По желанию. Лодка крытая, хорошо в дождь. В будни при малом числе пассажиров могут посадить на маленькую лодку, утром позвонить +6016 348 4100."},
+{t:"13:15",n:"Cruise Tasik Putrajaya",ch:"Новая точка: крытая лодка на случай дождя.",a:"Jeti Putra, Jambatan Putra, Presint 1, 62000 Putrajaya",h:"пн–чт рейсы 10:00, 11:00, 12:00, 13:15, 15:45, 17:00, 18:45, по 45 мин",p:"≈RM50 (цена 2024 года)",st:"check",c:[2.935,101.6905],u:"https://www.cruisetasikputrajaya.com/day_cruise.html",ul:"Расписание",x:"По желанию. Лодка крытая, хорошо в дождь. В будни при малом числе пассажиров могут посадить на маленькую лодку, утром позвонить +6016 348 4100."},
 {t:"14:10",n:"Dataran Putra",a:"Persiaran Perdana, Presint 1, 62000 Putrajaya",h:"круглосуточно",p:"бесплатно",st:"ok",out:1,c:[2.9365,101.6905],x:"Фото мечети с площади и с моста Putra. Тени почти нет.",rain:{n:"The Souq",a:"Masjid Putra, Presint 1, 62000 Putrajaya",q:"The Souq Putrajaya",x:"2 мин, под мечетью."}},
-{t:"14:45",n:"Tamarind Square",a:"Persiaran Multimedia, Cyber 10, 63000 Cyberjaya",h:"≈10:00–22:00",p:"вход свободный",st:"check",ride:1,out:1,c:[2.9195,101.6575],x:"Grab 10–15 мин: от MRT Cyberjaya City Centre пешком не дойти. Зелёные дворы и лестницы частично открытые.",rain:{n:"BookXcess",a:"L3M-04, Tamarind Square, 63000 Cyberjaya",x:"В том же комплексе, под крышей."}},
-{t:"15:00",n:"The Botanist",a:"GP3A-03M, Level 3M, Tamarind Square, 63000 Cyberjaya",h:"вт ≈11:00–19:00 или 12:00–20:00, данные расходятся",p:"≈RM30–50",st:"check",c:[2.9195,101.6575],x:"Бао-бургер и кофе. Часы проверить в Google Maps накануне.",src:["https://www.eatdrinkkl.com/posts/snapshot/the-botanist-cyberjaya"]},
-{t:"16:15",n:"BookXcess",a:"L3M-04, Tamarind Square, 63000 Cyberjaya",h:"≈10:00–22:00, уже не круглосуточно",p:"вход свободный, книги от ≈RM10",st:"check",c:[2.9195,101.6575],u:"https://www.bookxcess.com",ul:"Сайт",x:"Обратно около 18:00: Grab до MRT Cyberjaya City Centre (5–10 мин), метро до Ampang Park ≈55 мин.",src:["https://www.malaymail.com/news/life/2025/12/28/why-bookxcess-is-betting-big-on-a-24-hour-bookstore-in-bandar-sunway/203437"]}
+{t:"14:45",n:"Tamarind Square",ch:"От метро пешком не дойти, нужен Grab.",a:"Persiaran Multimedia, Cyber 10, 63000 Cyberjaya",h:"≈10:00–22:00",p:"вход свободный",st:"check",ride:1,out:1,c:[2.9195,101.6575],x:"Grab 10–15 мин: от MRT Cyberjaya City Centre пешком не дойти. Зелёные дворы и лестницы частично открытые.",rain:{n:"BookXcess",a:"L3M-04, Tamarind Square, 63000 Cyberjaya",x:"В том же комплексе, под крышей."}},
+{t:"15:00",n:"The Botanist",ch:"Часы во вторник расходятся, проверить накануне.",a:"GP3A-03M, Level 3M, Tamarind Square, 63000 Cyberjaya",h:"вт ≈11:00–19:00 или 12:00–20:00, данные расходятся",p:"≈RM30–50",st:"check",c:[2.9195,101.6575],x:"Бао-бургер и кофе. Часы проверить в Google Maps накануне.",src:["https://www.eatdrinkkl.com/posts/snapshot/the-botanist-cyberjaya"]},
+{t:"16:15",n:"BookXcess",a:"L3M-04, Tamarind Square, 63000 Cyberjaya",h:"≈10:00–22:00, уже не круглосуточно",ch:"Уже не круглосуточный.",p:"вход свободный, книги от ≈RM10",st:"check",c:[2.9195,101.6575],u:"https://www.bookxcess.com",ul:"Сайт",x:"Обратно около 18:00: Grab до MRT Cyberjaya City Centre (5–10 мин), метро до Ampang Park ≈55 мин.",src:["https://www.malaymail.com/news/life/2025/12/28/why-bookxcess-is-betting-big-on-a-24-hour-bookstore-in-bandar-sunway/203437"]}
 ]},
 {id:"d16",date:"16 дек",wd:"среда",title:"Канатка в Гентинг",c:"#d98a0b",p:"light-dark(#fdf0d8,#3a2f18)",photos:["genting"],sum:"Автобус до нижней станции, канатка с остановкой у храма, обед наверху, outlets внизу. Наверху 15–23 °C, после обеда часто туман: взять кофту.",
 stops:[
-{t:"08:30",n:"Автобус Genting Express",a:"KL Sentral, Lower Ground, 50470 Kuala Lumpur",h:"первый 07:30, последний 21:30, в пути ≈1 ч",p:"RM10, или RM20 вместе с канаткой",st:"ok",ride:1,c:[3.134,101.6865],q:"KL Sentral Genting bus counter",u:"https://rwgenting.com/en/getting-here/express-bus.html",ul:"Расписание",x:"До KL Sentral LRT от KLCC 10 мин. Каникулы: билет взять заранее в приложении Genting или на стойке. С терминала TBS этого автобуса нет."},
-{t:"10:15",n:"Awana SkyWay, Sky Sentral",a:"Genting Highlands Premium Outlets, KM13, 69000 Genting Highlands, Pahang",h:"ежедневно 07:00–23:00",p:"RM11 в одну сторону, RM19 туда-обратно",st:"ok",ride:1,c:[3.4055,101.7825],q:"Sky Sentral Awana SkyWay",u:"https://www.rwgenting.com/en/getting-here/cable-car.html",ul:"Билеты",x:"Техобслуживание в 2026 было в январе, апреле, июле и октябре, на декабрь закрытий нет; проверить накануне. В грозу и сильный ветер останавливают. Камера хранения на Sky Sentral L2."},
+{t:"08:30",n:"Автобус Genting Express",ch:"Конкретный транспорт: автобус с KL Sentral, RM10 или RM20 с канаткой.",a:"KL Sentral, Lower Ground, 50470 Kuala Lumpur",h:"первый 07:30, последний 21:30, в пути ≈1 ч",p:"RM10, или RM20 вместе с канаткой",st:"ok",ride:1,c:[3.134,101.6865],q:"KL Sentral Genting bus counter",u:"https://rwgenting.com/en/getting-here/express-bus.html",ul:"Расписание",x:"До KL Sentral LRT от KLCC 10 мин. Каникулы: билет взять заранее в приложении Genting или на стойке. С терминала TBS этого автобуса нет."},
+{t:"10:15",n:"Awana SkyWay, Sky Sentral",ch:"Цены подтверждены, закрытий в декабре нет.",a:"Genting Highlands Premium Outlets, KM13, 69000 Genting Highlands, Pahang",h:"ежедневно 07:00–23:00",p:"RM11 в одну сторону, RM19 туда-обратно",st:"ok",ride:1,c:[3.4055,101.7825],q:"Sky Sentral Awana SkyWay",u:"https://www.rwgenting.com/en/getting-here/cable-car.html",ul:"Билеты",x:"Техобслуживание в 2026 было в январе, апреле, июле и октябре, на декабрь закрытий нет; проверить накануне. В грозу и сильный ветер останавливают. Камера хранения на Sky Sentral L2."},
 {t:"10:35",n:"Chin Swee Caves Temple",a:"Chin Swee Station, 69000 Genting Highlands, Pahang",h:"≈08:00–19:00, надёжно 09:00–18:00",p:"бесплатно, выход на станции без доплаты",st:"check",out:1,c:[3.415,101.79],x:"Выйти на промежуточной станции, дальше эскалаторы. В тумане видов нет, мокрые лестницы лучше пропустить.",src:["https://nst.com.my/amp/lifestyle/sunday-vibes/2024/11/1138783/heavenly-views-hellish-lessons-exploring-chin-swee-temple"],rain:{n:"SkyAvenue",a:"Resorts World Genting, 69000 Genting Highlands",q:"SkyAvenue Genting Highlands",x:"Продолжить подъём на канатке, 10:00–22:00."}},
 {t:"12:00",n:"SkyAvenue",a:"Resorts World Genting, 69000 Genting Highlands, Pahang",h:"≈10:00–22:00",p:"обед ≈RM25–55",st:"ok",ride:1,c:[3.423,101.7975],u:"https://www.rwgenting.com/en/things-to-do/shopping/skyavenue-complex.html",ul:"Сайт",x:"Обед и прогулка под крышей. В дождь крытый парк Skytropolis и кино. В 2024–2025 здесь шла бесплатная Winter Wonderland, анонса 2026 пока нет."},
 {t:"15:00",n:"Genting Highlands Premium Outlets",a:"KM13, Genting Highlands, 69000 Pahang",h:"ежедневно 10:00–22:00",p:"вход свободный",st:"ok",ride:1,c:[3.4055,101.7825],u:"https://www.premiumoutlets.com.my/genting-highlands-premium-outlets/directions",ul:"Сайт",x:"Спуск на канатке, outlets у нижней станции. Обратный автобус до KL Sentral удобнее в 17:00–18:00, последний в 22:30."}
 ]},
 {id:"d17",date:"17–18 дек",wd:"чт–пт",title:"Утро у башен и дорога домой",c:"#7b8794",p:"light-dark(#eceff2,#24292e)",photos:[],sum:"Выезд из отеля до 12:00, чемодан на хранение, последние покупки и поезд в аэропорт.",
 stops:[
-{t:"08:30",n:"Завтрак и сборы",a:"32 Jalan Yap Kwan Seng, 50450 Kuala Lumpur",h:"выезд до 12:00",p:"завтрак по тарифу",st:"ok",c:[3.1597,101.717],q:"ibis Kuala Lumpur City Centre, 32 Jalan Yap Kwan Seng",u:"https://all.accor.com/hotel/8732/index.en.shtml",ul:"Отель",x:"Попросить оставить чемодан до 14:30: по отзывам хранение есть, но политикой не записано."},
-{t:"10:00",n:"Suria KLCC или Ombak KLCC",a:"Kuala Lumpur City Centre, 50088 Kuala Lumpur",h:"10:00–22:00",p:"обед ≈RM20–45",st:"ok",c:[3.158,101.7123],q:"Suria KLCC",u:"https://www.suriaklcc.com.my/",ul:"Сайт",x:"Последние покупки под крышей. Вариант: смотровая The View at 118, открывается 15 декабря, 10:00–22:00, цену уточнить."},
+{t:"08:30",n:"Завтрак и сборы",ch:"Выезд из отеля до 12:00, заселение было с 15:00.",a:"32 Jalan Yap Kwan Seng, 50450 Kuala Lumpur",h:"выезд до 12:00",p:"завтрак по тарифу",st:"ok",c:[3.1597,101.717],q:"ibis Kuala Lumpur City Centre, 32 Jalan Yap Kwan Seng",u:"https://all.accor.com/hotel/8732/index.en.shtml",ul:"Отель",x:"Попросить оставить чемодан до 14:30: по отзывам хранение есть, но политикой не записано."},
+{t:"10:00",n:"Suria KLCC или Ombak KLCC",ch:"Смотровая The View at 118 перенесена сюда: она открывается только 15 декабря.",a:"Kuala Lumpur City Centre, 50088 Kuala Lumpur",h:"10:00–22:00",p:"обед ≈RM20–45",st:"ok",c:[3.158,101.7123],q:"Suria KLCC",u:"https://www.suriaklcc.com.my/",ul:"Сайт",x:"Последние покупки под крышей. Вариант: смотровая The View at 118, открывается 15 декабря, 10:00–22:00, цену уточнить."},
 {t:"14:30",n:"KL Sentral",a:"KL Sentral, 50470 Kuala Lumpur",h:"на дорогу и поезд заложено до 90 мин",p:"Grab ≈RM12–20 или LRT ≈RM3",st:"ok",ride:1,c:[3.134,101.6865],q:"KLIA Ekspres KL Sentral",x:"С чемоданом проще Grab от отеля. Внутри идти по указателям KLIA Ekspres."},
-{t:"15:30",n:"KLIA Ekspres до Terminal 1",a:"KL Sentral → KLIA T1",h:"каждые 20 мин, 05:00–00:00, 28 мин",p:"RM55 (с 1 января RM65)",st:"ok",ride:1,q:"KLIA Terminal 1 Departures",u:"https://www.kliaekspres.com/products-fares/klia-ekspres/",ul:"Тарифы",x:"Выходить на первой аэропортовой остановке. Если поезд недоступен, Grab до KLIA Terminal 1 Departures.",src:["https://www.thestar.com.my/news/nation/2026/10/01/klia-ekspres-transit-fares-up-from-jan-1"]},
+{t:"15:30",n:"KLIA Ekspres до Terminal 1",ch:"Тариф RM55 подтверждён, с 1 января RM65.",a:"KL Sentral → KLIA T1",h:"каждые 20 мин, 05:00–00:00, 28 мин",p:"RM55 (с 1 января RM65)",st:"ok",ride:1,q:"KLIA Terminal 1 Departures",u:"https://www.kliaekspres.com/products-fares/klia-ekspres/",ul:"Тарифы",x:"Выходить на первой аэропортовой остановке. Если поезд недоступен, Grab до KLIA Terminal 1 Departures.",src:["https://www.thestar.com.my/news/nation/2026/10/01/klia-ekspres-transit-fares-up-from-jan-1"]},
 {t:"20:05",n:"MU8652 → Шанхай, MU247 → Москва",a:"KLIA Terminal 1",h:"18 дек: Пудун 01:35, пересадка 7 ч 50 мин, вылет 09:25, Шереметьево 14:35",p:"по билету",st:"ok",ride:1,q:"KLIA Terminal 1",x:"В KUL попросить бирку до SVO. Если второй посадочный выдадут в Шанхае, узнать, где ночью работает трансферная стойка внутри транзитной зоны."}
 ]}
 ];
@@ -312,19 +306,6 @@ const PHOTOS={hero:["Takeshi Aida","CC BY-SA 2.0","https://commons.wikimedia.org
 
 const FLIGHTS=[["MU592","Москва SVO C → Шанхай PVG T1","8 дек 19:10","9 дек 08:55"],["MU8651","Шанхай PVG T1 → Куала-Лумпур KUL T1","9 дек 13:30","9 дек 19:05"],["MU8652","Куала-Лумпур KUL T1 → Шанхай PVG T1","17 дек 20:05","18 дек 01:35"],["MU247","Шанхай PVG T1 → Москва SVO C","18 дек 09:25","18 дек 14:35"]];
 
-const CHANGES=[
-["10 дек, утро","Начало не у Suria, а сразу в Чайнатауне: Suria открывается в 10:00, а Ho Kow закрывается в 14:30. Карта Touch 'n Go на LRT KLCC, поезд до Pasar Seni, завтрак первым."],
-["10 дек, мечеть","Masjid Jamek на реставрации, вход туристам под вопросом: смотрим снаружи. Добавлен Sultan Abdul Samad Building внутри, он открыт после реставрации с февраля 2026."],
-["10 дек, порядок","Чайнатаун → 118 Mall в жару → Мердека → ужин → Blue Pool. Без возвратов. Смотровая 118 откроется только 15 декабря, перенесена вариантом на 17-е."],
-["11 дек","В Селангоре праздник, поэтому пещеры до 09:00. Mee Bon стал завтраком (адрес 491, не 493). Royal Selangor из запасного стал основной точкой. Le Shrimp в Suria не подтверждён, есть запасные рестораны."],
-["12 дек","The Godown убран: событий нет. Цены KL Tower уточнены (RM80 и RM140), Forest Eco Park RM40. IMMERSIOx подтверждена в Ombak KLCC, рядом бесплатная Galeri PETRONAS. Добавлен ужин на Jalan Alor."],
-["13 дек","Thean Hou сразу после Керинчи, без лишнего возврата. Время ворот BTS не объявлено, выезд в 14:15 и проверка 11–12 декабря. Уточнены пересадка на Masjid Jamek и последний поезд."],
-["14 дек","ATV почти наверняка не работает: лесные резерваты Селангора закрыты. День по умолчанию без ATV: парк птиц утром (до 17:30, не 18:00), музей, боулинг до 16:00 (дешевле). Добавлен Muzium Negara на дождь."],
-["15 дек","Стойка сада закрыта 12:00–14:00, трамвай брать до полудня. Добавлена крытая лодка по озеру на дождь. Tamarind Square не пешком от метро, BookXcess уже не круглосуточный, часы The Botanist под вопросом."],
-["16 дек","Конкретный транспорт: автобус Genting Express с KL Sentral, RM10 или RM20 с канаткой. Цены канатки подтверждены, закрытий в декабре нет."],
-["17 дек","KLIA Ekspres RM55 подтверждён (с 1 января RM65). Выезд из отеля до 12:00, заселение с 15:00."],
-["Общее","Школьные каникулы весь декабрь: в Гентинге и у пещер людно. MDAC уже можно подавать. Для всех уличных точек добавлено укрытие рядом."]
-];
 
 const BUDGET=[["Карта Touch 'n Go и поездки на метро","10–17",60],["Batu Caves, Ramayana Cave","11",5],["KL Forest Eco Park","12",40],["KL Tower, Observation Deck","12",80],["IMMERSIOx","12",10],["KL Bird Park","14",90],["Islamic Arts Museum","14",20],["Боулинг, 2 игры и обувь","14",25],["Метро в Путраджаю туда и обратно","15",12],["Лодка по озеру (по желанию)","15",50],["Автобус в Гентинг туда и обратно","16",20],["Канатка туда и обратно","16",19],["KLIA Ekspres","17",55]];
 
@@ -336,24 +317,50 @@ const STL={ok:"открыто",check:"уточнить",risk:"под вопро�
 const ext=(u,l)=>`<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">${ICext}${esc(l)}</a>`;
 
 document.getElementById("flightList").innerHTML=FLIGHTS.map(f=>`<div class="fl"><div class="no">${f[0]}</div><div class="rt">${esc(f[1])}</div><div class="tm"><span>${f[2]}</span><span>→</span><span>${f[3]}</span></div></div>`).join("");
-document.getElementById("changeList").innerHTML=CHANGES.map((c,i)=>`<div class="note" style="--c:${i<3?"#e0475b":["#0f8b8d","#2f6fd1","#7a4fd6","#2e9d55","#d6467e","#d98a0b","#7b8794","#16181b"][i-3]};--p:var(--card)"><b>${esc(c[0])}</b><p>${esc(c[1])}</p></div>`).join("");
 
 const routeUrl=d=>{const pts=[];let last="";for(const s of d.stops){const k=s.q||(s.n+", "+s.a);if(s.c&&k!==last){pts.push(k);last=k}}return "https://www.google.com/maps/dir/"+pts.slice(0,10).map(encodeURIComponent).join("/")};
 
-const photo=k=>{const p=PHOTOS[k];return `<figure class="ph${p[4]?" v":""}"><img src="img/${k}.jpg" alt="${esc(p[3])}" loading="lazy"><figcaption>${esc(p[3])}. Фото: <a href="${p[2]}" target="_blank" rel="noopener">${esc(p[0])}, ${esc(p[1])}</a></figcaption></figure>`};
+const ICpen='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>';
+const ICrain='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 18 0z"/><path d="M12 12v7a2 2 0 0 1-4 0"/></svg>';
+const COL={d9:["#56616d","#fff"],d10:["#c8372a","#fff"],d11:["#0b7a7c","#fff"],d12:["#2563c9","#fff"],d13:["#6d43c9","#fff"],d14:["#23804a","#fff"],d15:["#b8326a","#fff"],d16:["#f0a20f","#1b1b1f"],d17:["#3d4652","#fff"]};
+DAYS.forEach(d=>{d.c=COL[d.id][0];d.fg=COL[d.id][1]});
+const WD={"вт–ср":"вт–ср","четверг":"чт","пятница":"пт","суббота":"сб","воскресенье":"вс","понедельник":"пн","вторник":"вт","среда":"ср","чт–пт":"чт–пт"};
+const chg=t=>`<span><b>Изменено.</b> ${esc(t)}</span>`;
+
+const photo=k=>{const p=PHOTOS[k];return `<figure class="ph${p[4]?" v":""}"><img src="img/${k}.jpg" alt="${esc(p[3])}" title="Фото: ${esc(p[0])}, ${esc(p[1])}" loading="lazy"><figcaption>${esc(p[3])}</figcaption></figure>`};
 
 let side=0,row=0;
 const stopHtml=(s,d)=>{side^=1;row++;const cls=side?"l":"r";
  const facts=[s.h&&["Часы",s.h],s.p&&["Цена",s.p]].filter(Boolean).map(f=>`<dt>${f[0]}</dt><dd>${esc(f[1])}</dd>`).join("");
- const rain=s.rain?`<div class="note rain" style="--p:${d.p};--c:${d.c}"><b>Если дождь: ${esc(s.rain.n)}</b><p>${esc(s.rain.x)}</p><div class="acts"><a class="btn" href="${gq(s.rain.n,s.rain.a,s.rain.q)}" target="_blank" rel="noopener">${ICmap}Карта</a></div></div>`:"";
- return `<div class="stop ${cls}" style="--row:${row}" data-ride="${s.ride?1:0}"><span class="pin" style="border-color:${d.c}"></span><article class="card"><div class="top"><span class="time">${s.t}</span><span class="st ${s.st}">${STL[s.st]}</span></div><h3>${esc(s.n)}</h3><div class="addr">${esc(s.a)}</div>${facts?`<dl class="facts">${facts}</dl>`:""}<p class="txt">${esc(s.x)}</p><div class="acts"><a class="btn main" href="${gq(s.n,s.a,s.q)}" target="_blank" rel="noopener">${ICmap}Google Maps</a>${s.u?ext(s.u,s.ul||"Сайт"):""}</div>${rain}</article></div>`};
+ const rain=s.rain?`<div class="note rain" style="--p:${d.p};--c:${d.c}"><div class="rain-h">${ICrain}<span>Если дождь: ${esc(s.rain.n)}</span></div><p>${esc(s.rain.x)}</p><div class="acts"><a class="btn" href="${gq(s.rain.n,s.rain.a,s.rain.q)}" target="_blank" rel="noopener">${ICmap}Карта</a></div></div>`:"";
+ return `<div class="stop ${cls}" style="--row:${row}" data-ride="${s.ride?1:0}"><span class="pin"></span><article class="card"><div class="top"><span class="time">${s.t}</span><span class="st ${s.st}">${STL[s.st]}</span></div><h3>${esc(s.n)}</h3><div class="addr">${esc(s.a)}</div>${facts?`<dl class="facts">${facts}</dl>`:""}<p class="txt">${esc(s.x)}</p>${s.ch?`<div class="chg">${ICpen}${chg(s.ch)}</div>`:""}<div class="acts"><a class="btn main" href="${gq(s.n,s.a,s.q)}" target="_blank" rel="noopener">${ICmap}Google Maps</a>${s.u?ext(s.u,s.ul||"Сайт"):""}</div>${rain}</article></div>`};
 
 const tl=document.getElementById("tl");
-tl.insertAdjacentHTML("beforeend",DAYS.map(d=>{side=0;row=d.note?3:2;
+tl.insertAdjacentHTML("beforeend",DAYS.map(d=>{side=0;row=d.note?2:1;
  const note=d.note?`<div class="note daynote" style="--p:${d.p};--c:${d.c}"><b>Вместо утра: ATV, только при подтверждении</b><p>${esc(d.note)}</p><div class="acts">${d.noteLinks.map(l=>ext(l[1],l[0])).join("")}</div></div>`:"";
- return `<section class="day" id="${d.id}" style="--c:${d.c}"><div class="badge-row"><span class="badge" style="border-color:${d.c}"><span class="dot"></span>${esc(d.date)} · ${esc(d.wd)}</span></div><div class="dtitle"><h2>${esc(d.title)}</h2><p>${esc(d.sum)}</p>${d.id==="d9"?"":`<div class="acts"><a class="btn main" href="${routeUrl(d)}" target="_blank" rel="noopener">${ICmap}Маршрут дня</a></div>`}</div><div class="photos">${d.photos.map(photo).join("")}</div>${note}${d.stops.map(s=>stopHtml(s,d)).join("")}</section>`}).join(""));
+ const route=d.id==="d9"?"":`<div class="acts"><a class="btn main" href="${routeUrl(d)}" target="_blank" rel="noopener">${ICmap}Маршрут дня в Google Maps</a></div>`;
+ return `<section class="day" id="${d.id}" style="--c:${d.c};--fg:${d.fg};--ring:${d.c}" aria-labelledby="${d.id}-t"><header class="stamp${d.photos.length?"":" solo"}"><span class="num" aria-hidden="true">${d.id.slice(1)}</span><div><span class="pill">${esc(d.date)} · ${esc(d.wd)}</span><h2 id="${d.id}-t">${esc(d.title)}</h2><p class="sum">${esc(d.sum)}</p>${d.ch?`<div class="dchg">${ICpen}${chg(d.ch)}</div>`:""}${route}</div>${d.photos.length?`<div class="photos">${d.photos.map(photo).join("")}</div>`:""}<span class="dot"></span></header>${note}${d.stops.map(s=>stopHtml(s,d)).join("")}</section>`}).join(""));
 
-document.getElementById("legend").innerHTML=DAYS.map(d=>`<a href="#${d.id}" style="--c:${d.c}"><i></i>${esc(d.date)}: ${esc(d.title)}</a>`).join("");
+/* day ribbon */
+const nav=document.getElementById("dayNav");
+nav.innerHTML=`<a class="dn misc" href="#todo">До вылета</a>`+DAYS.map(d=>`<a class="dn" href="#${d.id}" style="--c:${d.c};--fg:${d.fg}" data-day="${d.id}"><i></i><b>${esc(d.date.replace(" дек",""))}</b><small>${esc(WD[d.wd]||d.wd)}</small></a>`).join("")+`<a class="dn misc" href="#budget">Бюджет</a>`;
+const pills=[...nav.querySelectorAll(".dn[data-day]")];
+const setOn=id=>{pills.forEach(p=>{const on=p.dataset.day===id;p.classList.toggle("on",on);if(on){p.setAttribute("aria-current","true");nav.scrollTo({left:p.offsetLeft-nav.clientWidth/2+p.clientWidth/2,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}else p.removeAttribute("aria-current")})};
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setOn(e.target.id)})},{rootMargin:"-35% 0px -60% 0px"});
+tl.querySelectorAll(".day").forEach(d=>io.observe(d));
+
+/* a link to a day lands on that day even after fonts and photos shift the layout */
+if(location.hash)addEventListener("load",()=>document.fonts.ready.then(()=>{const t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView({behavior:"auto"})}),{once:true});
+/* today, in Kuala Lumpur time */
+const kl=new Date(Date.now()+8*3600e3),Y=kl.getUTCFullYear(),M=kl.getUTCMonth(),D=kl.getUTCDate();
+const when=document.getElementById("when");
+const plural=n=>n%10===1&&n%100!==11?"день":[2,3,4].includes(n%10)&&![12,13,14].includes(n%100)?"дня":"дней";
+if(Y===2026&&M===11&&D>=8&&D<=18){const id=D<=9?"d9":D>=17?"d17":"d"+D;const p=pills.find(x=>x.dataset.day===id);p.classList.add("today");
+ when.innerHTML=`<a class="chip go" href="#${id}">Сегодня: ${esc(DAYS.find(x=>x.id===id).title)}</a>`;
+ if(!location.hash)addEventListener("load",()=>document.getElementById(id).scrollIntoView({behavior:"auto"}),{once:true})}
+else{const L=new Date(),n=Math.ceil((Date.UTC(2026,11,8)-Date.UTC(L.getFullYear(),L.getMonth(),L.getDate()))/864e5);if(n>0)when.innerHTML=`<span class="chip go">До вылета ${n} ${plural(n)}</span>`;else when.remove()}
+
+
 
 const tb=document.querySelector("#budgetTable tbody");
 tb.innerHTML=BUDGET.map(b=>`<tr><td>${esc(b[0])}</td><td>${b[1]} дек</td><td class="n">${b[2]}</td></tr>`).join("");
@@ -367,13 +374,11 @@ document.getElementById("creditList").innerHTML=Object.entries(PHOTOS).map(([k,p
 
 /* timeline route line through the pins */
 const svg=tl.querySelector("svg");
-const drawLine=()=>{const R=tl.getBoundingClientRect();let out="";
+const drawLine=()=>{const R=tl.getBoundingClientRect();let out="";const mobile=innerWidth<=860;const amp=mobile?10:46;
  tl.querySelectorAll(".day").forEach(day=>{
-  const b=day.querySelector(".badge .dot").getBoundingClientRect();
-  let px=b.left-R.left,py=b.top-R.top;const mobile=innerWidth<=860;
-  const amp=mobile?10:46;
-  /* loop above the badge, like the timeline reference */
-  out+=`<path d="M${px} ${py-120} L${px} ${py-58} A15 15 0 1 1 ${px-0.01} ${py-58} L${px} ${py}"/>`;
+  const b=day.querySelector(".stamp .dot").getBoundingClientRect();
+  let px=b.left-R.left,py=b.top-R.top;
+  out+=`<path d="M${px} ${py} L${px} ${py+14} a13 13 0 1 0 0.01 0"/>`;py+=14;
   let k=0;
   day.querySelectorAll(".stop").forEach(st=>{
    const p=st.querySelector(".pin").getBoundingClientRect();
@@ -381,28 +386,11 @@ const drawLine=()=>{const R=tl.getBoundingClientRect();let out="";
    const a=(k++%2?-amp:amp),dy=y-py;
    out+=`<path class="${st.dataset.ride==="1"?"ride":""}" d="M${px} ${py} C${px+a} ${py+dy*.35} ${x-a} ${py+dy*.65} ${x} ${y}"/>`;
    px=x;py=y});
-  out+=`<path d="M${px} ${py} L${px} ${py+60}"/>`});
+  out+=`<path d="M${px} ${py} L${px} ${py+48}"/>`});
  svg.innerHTML=out};
 const roTl=new ResizeObserver(drawLine);roTl.observe(tl);
 addEventListener("load",drawLine);
 
-/* maps from real coordinates */
-const LABELS={city:[["KLCC",3.1595,101.7125],["Чайнатаун",3.1405,101.7],["Мердека",3.1492,101.692],["TRX",3.1405,101.7205],["Букит-Бинтанг",3.1468,101.711],["Лейк-Гарденс",3.139,101.682],["Тиан Хоу",3.1205,101.6885],["Керинчи",3.1165,101.6705],["Чоу-Кит",3.1672,101.6995],["Отель",3.1612,101.7182]],
- region:[["Гентинг",3.418,101.775],["Бату-Кейвз",3.2375,101.668],["Центр KL",3.155,101.735],["Букит-Джалил",3.0549,101.705],["Путраджая",2.94,101.705],["Сайберджая",2.92,101.64]]};
-const BOX={city:[3.108,3.172,101.662,101.726],region:[2.9,3.44,101.62,101.85]};
-const drawMap=(id,key)=>{const el=document.getElementById(id),s=el.querySelector("svg");const W=el.clientWidth,H=el.clientHeight;const [la0,la1,lo0,lo1]=BOX[key];
- const pad=34,sc=Math.min((W-2*pad)/(lo1-lo0),(H-2*pad)/(la1-la0));const ox=(W-sc*(lo1-lo0))/2,oy=(H-sc*(la1-la0))/2;
- const P=(la,lo)=>[ox+(lo-lo0)*sc,oy+(la1-la)*sc];const inb=c=>c&&c[0]>=la0&&c[0]<=la1&&c[1]>=lo0&&c[1]<=lo1;
- let o="";
- if(key==="region"){const a=P(BOX.city[1],BOX.city[2]),b=P(BOX.city[0],BOX.city[3]);o+=`<rect x="${a[0]}" y="${a[1]}" width="${b[0]-a[0]}" height="${b[1]-a[1]}" rx="6" fill="none" stroke="var(--mute)" stroke-dasharray="4 4"/>`}
- DAYS.forEach(d=>{const pts=d.stops.map(x=>x.c).filter(inb).map(c=>P(c[0],c[1]));if(pts.length<1)return;
-  o+=`<polyline points="${pts.map(p=>p.join(",")).join(" ")}" fill="none" stroke="${d.c}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" opacity=".9"/>`;
-  o+=pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="var(--card)" stroke="${d.c}" stroke-width="2.5"/>`).join("")});
- const h=P(3.1597,101.717);if(inb([3.1597,101.717]))o+=`<rect x="${h[0]-7}" y="${h[1]-7}" width="14" height="14" rx="3" fill="var(--ink)"/>`;
- LABELS[key].forEach(l=>{const p=P(l[1],l[2]);if(W<420&&key==="city"&&(l[0]==="Букит-Бинтанг"||l[0]==="Чоу-Кит"))return;const anchor=p[0]>W*.7?"end":p[0]<W*.3?"start":"middle";o+=`<text x="${p[0]}" y="${p[1]}" text-anchor="${anchor}">${l[0]}</text>`});
- s.innerHTML=o};
-const drawMaps=()=>{drawMap("mapCity","city");drawMap("mapRegion","region")};
-const roMap=new ResizeObserver(drawMaps);roMap.observe(document.getElementById("mapCity"));roMap.observe(document.getElementById("mapRegion"));
 }
 </script>
 </body>
