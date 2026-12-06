@@ -236,6 +236,67 @@ footer{padding-block:64px 32px;color:var(--faint);font-size:14px}
 .dock.show{translate:0 0}
 .sw.cur{flex:1;min-width:0}
 }
+/* print and PDF: one calm document, every link still clickable */
+@media print{
+@page{size:A4;margin:12mm 12mm 14mm}
+:root{color-scheme:light}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html{font-size:14px}
+body{padding:0;font-size:13px;background:#fff}
+.nav,.pk,.tcard,.fl,.card,.atv,.budget,details,.chip{background:#f5f5f0}
+.pk-img.plain,.pola .ph.plain{background:#e9eae3}
+#plan>h2{display:none}
+#plan{padding-top:0}
+.wrap{padding-inline:0;max-width:none}
+.chip[download],.dock,.links,.notch,.credit,.tl>svg,.pin,.dhead .dot,.cp,.lead,.pk-b svg,summary{display:none!important}
+.top{padding-top:0}
+.nav{padding:10px 18px}
+.hero-img{min-height:205mm;border-radius:18px}
+.hero-t{padding:28px}
+.hero-t h1{font-size:80px}
+.intro{grid-template-columns:1fr auto;margin-top:16px}
+.band{padding-top:26px}
+h2{font-size:26px}
+#days{break-before:page;padding-top:0}
+.dpick{grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.pk{padding:7px;break-inside:avoid}
+.pk:hover{transform:none;box-shadow:none}
+.pk-b{padding:9px 5px 3px}
+.pk-b b{font-size:14px}
+.pk-b small{font-size:12px}
+.todo,.flights{gap:8px;margin-top:14px}
+.tcard,.fl{padding:16px;break-inside:avoid}
+#flights{break-before:auto}
+.day{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:0;break-before:page}
+.dhead{grid-column:1/-1;grid-template-columns:1.15fr 1fr;grid-template-rows:auto 1fr;gap:18px 28px;margin:14px 0 16px;padding:0;break-inside:avoid}
+.dhead .cover{grid-column:1;grid-row:1/span 2}
+.dhead .dmeta{grid-column:2;grid-row:1;padding-top:4px}
+.dhead .minis{grid-column:2;grid-row:2;overflow:visible;margin:0;padding:10px 4px 4px;gap:14px}
+.dhead .mini{flex:1 1 0;max-width:190px}
+.dhead .mini:only-child{flex-basis:auto;margin:0}
+.pola{rotate:-1deg}
+.mini:nth-child(odd){rotate:1.5deg}.mini:nth-child(even){rotate:-1.2deg;translate:0 6px}
+.cover h2{font-size:28px}
+.sum{font-size:14px}
+.stop,.stop.r,.daynote{grid-column:auto;grid-row:auto}
+.daynote{grid-column:1/-1}
+.card,.atv{padding:14px 16px;break-inside:avoid;border-radius:14px}
+.time{font-size:18px}
+.card h3{font-size:16px;margin-top:6px}
+.facts{margin-top:10px;padding-top:8px;font-size:12.5px}
+.txt,.rain,.dchg,.chg{font-size:12.5px}
+.acts{margin-top:10px;gap:6px}
+.btn{min-height:30px;padding:0 12px;font-size:12.5px}
+.btn svg{width:14px;height:14px}
+.rain{padding:10px 12px;margin-top:10px}
+.rain .rlink{min-height:26px;font-size:12.5px}
+#budget{break-before:page}
+.budget{margin-top:14px;font-size:13px}
+.budget th,.budget td{padding:8px 12px}
+details{padding:12px 16px}
+.srcs{font-size:11px;columns:2}
+footer{padding-block:24px 0}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 .dock:not(.show){visibility:hidden;transition:translate .3s,opacity .2s,visibility 0s .3s}
 </style>
@@ -250,7 +311,7 @@ footer{padding-block:64px 32px;color:var(--faint);font-size:14px}
  </div>
  <div class="intro">
   <p>Дорога 8 и 18 декабря, в городе с 9 по 17-е. Каждое место проверено 6 декабря: часы в нужный день, цена, кнопка на карту и укрытие на случай дождя. Днём около 31°, грозы чаще после обеда.</p>
-  <div class="chips" id="chips"><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=ibis%20Kuala%20Lumpur%20City%20Centre%2C%2032%20Jalan%20Yap%20Kwan%20Seng" target="_blank" rel="noopener">Отель: ibis KL City Centre</a></div>
+  <div class="chips" id="chips"><a class="chip" href="kuala-lumpur-plan.pdf" download>PDF на случай без сайта</a><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=ibis%20Kuala%20Lumpur%20City%20Centre%2C%2032%20Jalan%20Yap%20Kwan%20Seng" target="_blank" rel="noopener">Отель: ibis KL City Centre</a></div>
  </div>
 </header>
 
@@ -496,6 +557,9 @@ const srcs=new Set();DAYS.forEach(d=>d.stops.forEach(s=>{if(s.u)srcs.add(s.u);(s
 document.getElementById("srcList").innerHTML=[...srcs].map(u=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\/(www\.)?/,""))}</a></li>`).join("");
 document.getElementById("creditList").innerHTML=Object.entries(PHOTOS).map(([k,p])=>`<li>${esc(p[3])}: <a href="${p[2]}" target="_blank" rel="noopener">${esc(p[0])}</a>, ${esc(p[1])}, Wikimedia Commons</li>`).join("");
 
+/* printing (and the PDF build, ?pdf) opens the source lists and loads every photo */
+const forPrint=()=>{document.querySelectorAll("details").forEach(d=>d.open=true);document.querySelectorAll("img[loading]").forEach(i=>i.loading="eager")};
+addEventListener("beforeprint",forPrint);if(new URLSearchParams(location.search).has("pdf"))forPrint();
 /* timeline route line through the pins */
 const svg=tl.querySelector("svg");
 const drawLine=()=>{const R=tl.getBoundingClientRect();let out="";const mobile=innerWidth<=860;const amp=mobile?0:24;
