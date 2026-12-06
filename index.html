@@ -412,14 +412,12 @@ if(location.hash)addEventListener("load",()=>document.fonts.ready.then(()=>{cons
 /* today, in Kuala Lumpur time */
 const kl=new Date(Date.now()+8*3600e3),Y=kl.getUTCFullYear(),M=kl.getUTCMonth(),D=kl.getUTCDate();
 const when=document.getElementById("when");
-const plural=n=>n%10===1&&n%100!==11?"день":[2,3,4].includes(n%10)&&![12,13,14].includes(n%100)?"дня":"дней";
 if(Y===2026&&M===11&&D>=8&&D<=18){const id=D<=9?"d9":D>=17?"d17":"d"+D;items.find(x=>x.dataset.day===id).classList.add("today");
  when.innerHTML=`<a class="go" href="#${id}">Сегодня</a>`;document.getElementById("when2").innerHTML=`<a class="chip lit" href="#${id}">Сегодня: ${esc(DAYS.find(x=>x.id===id).title)}</a>`;
  let target=document.getElementById(id);
  if(id!=="d9"&&id!=="d17"){const mins=kl.getUTCHours()*60+kl.getUTCMinutes();const next=[...target.querySelectorAll(".stop")].find(x=>{const [h,m]=x.dataset.t.split(":").map(Number);return h*60+m>=mins-30});
   if(next){next.classList.add("next");next.querySelector(".top").insertAdjacentHTML("beforeend",'<span class="st now">Дальше</span>');target=next}}
  if(!location.hash)addEventListener("load",()=>document.fonts.ready.then(()=>target.scrollIntoView({behavior:"auto"})),{once:true})}
-else{const L=new Date(),n=Math.ceil((Date.UTC(2026,11,8)-Date.UTC(L.getFullYear(),L.getMonth(),L.getDate()))/864e5);if(n>0){when.innerHTML=`<span class="go">До вылета ${n} ${plural(n)}</span>`;document.getElementById("when2").innerHTML=`<span class="chip lit">До вылета ${n} ${plural(n)}</span>`}else when.remove()}
 
 
 
