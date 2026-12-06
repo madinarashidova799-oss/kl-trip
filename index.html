@@ -50,7 +50,7 @@ a.chip:hover{background:rgba(255,255,255,.26)}
 .dn-in::-webkit-scrollbar{display:none}
 .dn{scroll-snap-align:center;flex:none;display:grid;justify-items:center;align-content:center;min-width:64px;min-height:48px;padding:4px 12px;border-radius:16px;text-decoration:none;background:var(--card);border:1px solid var(--rule);line-height:1.15;transition:background .25s cubic-bezier(.2,.8,.2,1),color .25s}
 .dn b{font-family:Unbounded,sans-serif;font-weight:500;font-size:15px;white-space:nowrap}
-.dn small{font-size:12px;color:var(--mute);white-space:nowrap}
+.dn small{font-size:13px;color:var(--mute);white-space:nowrap}
 .dn i{width:8px;height:8px;border-radius:50%;background:var(--c);margin-bottom:3px}
 .dn.on{background:var(--c);border-color:var(--c);color:var(--fg)}
 .dn.on small{color:inherit;opacity:.85}.dn.on i{background:var(--fg)}
@@ -93,7 +93,7 @@ a.chip:hover{background:rgba(255,255,255,.26)}
 .ph{margin:0;flex:1 1 0;max-width:280px}
 .ph img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;background:color-mix(in srgb,var(--fg) 15%,transparent)}
 .ph.v img{aspect-ratio:3/4}
-.ph figcaption{font-size:13px;padding:8px 2px 0;line-height:1.3;opacity:.9}
+.ph figcaption{font-size:14px;padding:8px 2px 0;line-height:1.3;opacity:.9}
 .ph figcaption a{color:inherit}
 .photos .ph:nth-child(2){margin-top:32px}
 .daynote{grid-column:1/-1;max-width:760px;justify-self:center;width:100%;position:relative;z-index:1}
@@ -108,7 +108,7 @@ a.chip:hover{background:rgba(255,255,255,.26)}
 .time{font-family:Unbounded,sans-serif;font-size:22px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .st{font-size:13px;font-weight:700;border-radius:999px;padding:4px 11px;white-space:nowrap;border:1.5px solid currentColor}
 .st.ok{color:var(--ok)}.st.check{color:var(--check)}.st.risk{color:var(--risk)}
-.card h3{font-size:clamp(19px,1.9vw,22px);margin-top:10px}
+.card h3{font-size:clamp(19px,1.9vw,22px);line-height:1.18;margin-top:10px}
 .addr{font-size:14px;color:var(--mute);margin-top:4px}
 .facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:12px 0 0;font-size:15px}
 .facts dt{color:var(--mute)}
@@ -143,7 +143,7 @@ footer{padding-block:48px;color:var(--mute);font-size:14px}
 .stop,.stop.r,.daynote{grid-column:2}
 .stop.l .pin,.stop.r .pin{left:-35px;right:auto}
 }
-@media(max-width:600px){.photos{overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1 * clamp(20px,3.4vw,40px));padding-inline:clamp(20px,3.4vw,40px);scrollbar-width:none}.photos::-webkit-scrollbar{display:none}.ph{flex:0 0 74%;max-width:none;scroll-snap-align:start}.ph.v{flex-basis:56%}.photos .ph:nth-child(2){margin-top:0}.hero{padding-top:10px}.hero-box{min-height:540px;border-radius:22px}.stamp{border-radius:22px}.time{font-size:20px}.card{padding:16px}}
+@media(max-width:600px){.photos{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.photos::-webkit-scrollbar{display:none}.ph{flex:0 0 74%;max-width:none;scroll-snap-align:start}.ph.v{flex-basis:56%}.photos .ph:nth-child(2){margin-top:0}.hero{padding-top:10px}.hero-box{min-height:430px;border-radius:22px}.hero-box{padding-top:28px}.credit{display:none}.stamp{border-radius:22px}.time{font-size:20px}.card{padding:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 .stamp.solo{grid-template-columns:minmax(0,1fr)}
 @media(min-width:861px){.stamp:not(.solo) .num{display:none}}
@@ -218,9 +218,9 @@ stops:[
 {t:"19:05",n:"Прилёт MU8651 в KLIA Terminal 1",a:"KLIA Terminal 1, Sepang",h:"граница, багаж, таможня ≈1 ч",p:"",st:"ok",q:"KLIA Terminal 1",ride:1,x:"Приготовить паспорт, подтверждение MDAC, адрес отеля и обратный билет."},
 {t:"20:15",n:"Grab до ibis",a:"32 Jalan Yap Kwan Seng, 50450 Kuala Lumpur",h:"≈50–60 мин",p:"RM65–100 за машину",st:"ok",q:"ibis Kuala Lumpur City Centre, 32 Jalan Yap Kwan Seng",ride:1,c:[3.1597,101.717],u:"https://www.grab.com/global/airport-rides/kuala-lumpur-international-airport",ul:"Grab в аэропорту",x:"Дверь посадки показывает приложение (уровень 1). Запасной вариант: KLIA Ekspres RM55 до KL Sentral и LRT до KLCC. Заселение с 15:00, выезд до 12:00.",src:["https://all.accor.com/hotel/8732/index.en.shtml"]}
 ]},
-{id:"d10",ch:"Новый порядок без возвратов: Чайнатаун, 118 Mall в жару, Мердека, ужин, Blue Pool.",date:"10 дек",wd:"четверг",title:"Чайнатаун и старый город",c:"#e0475b",p:"light-dark(#fde4e7,#3a2026)",photos:["kwai","merdeka","petaling"],sum:"Всё в одном районе, пешком. Утром завтрак и переулки, в жару ТЦ и галереи, вечером площадь и синий бассейн у мечети.",
+{id:"d10",ch:"День начинается сразу в Чайнатауне, а не у Suria: Suria открывается только в 10:00, а Ho Kow закрывается в 14:30. Дальше без возвратов: 118 Mall в жару, Мердека, ужин, Blue Pool.",date:"10 дек",wd:"четверг",title:"Чайнатаун и старый город",c:"#e0475b",p:"light-dark(#fde4e7,#3a2026)",photos:["kwai","merdeka","petaling"],sum:"Всё в одном районе, пешком. Утром завтрак и переулки, в жару ТЦ и галереи, вечером площадь и синий бассейн у мечети.",
 stops:[
-{t:"08:00",n:"Станция LRT KLCC",ch:"Начинаем сразу в Чайнатауне, а не у Suria: Suria открывается только в 10:00, а Ho Kow закрывается в 14:30.",q:"KLCC LRT station",a:"Jalan Ampang, 50088 Kuala Lumpur",h:"поезда ≈06:00–24:00",p:"карта Touch 'n Go RM10 + пополнение RM30–40",st:"ok",c:[3.1588,101.7135],u:"https://myrapid.com.my/",ul:"Rapid KL",x:"От отеля 10 мин пешком. Карту купить на стойке Customer Service, турники принимают и бесконтактную банковскую карту. Линия Kelana Jaya до Pasar Seni, ≈10 мин.",src:["https://myrapid.com.my/resources/faqs/"]},
+{t:"08:00",n:"Станция LRT KLCC",q:"KLCC LRT station",a:"Jalan Ampang, 50088 Kuala Lumpur",h:"поезда ≈06:00–24:00",p:"карта Touch 'n Go RM10 + пополнение RM30–40",st:"ok",c:[3.1588,101.7135],u:"https://myrapid.com.my/",ul:"Rapid KL",x:"От отеля 10 мин пешком. Карту купить на стойке Customer Service, турники принимают и бесконтактную банковскую карту. Линия Kelana Jaya до Pasar Seni, ≈10 мин.",src:["https://myrapid.com.my/resources/faqs/"]},
 {t:"08:35",n:"Ho Kow Hainam Kopitiam",a:"1 Jalan Balai Polis, 50000 Kuala Lumpur",h:"вт–пт 07:30–14:30, пн выходной",p:"≈RM20–35 на человека",st:"ok",ride:1,c:[3.144,101.6977],u:"https://www.timeout.com/kuala-lumpur/restaurants/ho-kow-hainam",ul:"Time Out",x:"Кофе kopi и тост с кая. До 09:00 очередь короче всего."},
 {t:"09:30",n:"Kwai Chai Hong",a:"Lorong Panggung, 50000 Kuala Lumpur",h:"ежедневно 09:00–24:00",p:"бесплатно",st:"ok",out:1,c:[3.1446,101.6979],u:"https://www.kwaichaihong.com",ul:"Сайт",x:"Переулок с росписями за соседними домами, хватит 20 минут.",rain:{n:"Central Market",a:"Jalan Hang Kasturi, 50050 Kuala Lumpur",x:"5–7 мин пешком, 10:00–22:00, лавки ремёсел и еда под крышей."}},
 {t:"10:00",n:"Sin Sze Si Ya Temple",a:"113A Jalan Tun H S Lee, 50000 Kuala Lumpur",h:"≈07:00–17:00",p:"бесплатно, пожертвование по желанию",st:"ok",c:[3.1458,101.6969],u:"https://www.timeout.com/kuala-lumpur/things-to-do/sin-sze-si-ya-temple",ul:"Time Out",x:"Вход через узкий проход между домами. Плечи и колени закрыты, без вспышки."},
@@ -287,7 +287,7 @@ stops:[
 {id:"d16",date:"16 дек",wd:"среда",title:"Канатка в Гентинг",c:"#d98a0b",p:"light-dark(#fdf0d8,#3a2f18)",photos:["genting"],sum:"Автобус до нижней станции, канатка с остановкой у храма, обед наверху, outlets внизу. Наверху 15–23 °C, после обеда часто туман: взять кофту.",
 stops:[
 {t:"08:30",n:"Автобус Genting Express",ch:"Конкретный транспорт: автобус с KL Sentral, RM10 или RM20 с канаткой.",a:"KL Sentral, Lower Ground, 50470 Kuala Lumpur",h:"первый 07:30, последний 21:30, в пути ≈1 ч",p:"RM10, или RM20 вместе с канаткой",st:"ok",ride:1,c:[3.134,101.6865],q:"KL Sentral Genting bus counter",u:"https://rwgenting.com/en/getting-here/express-bus.html",ul:"Расписание",x:"До KL Sentral LRT от KLCC 10 мин. Каникулы: билет взять заранее в приложении Genting или на стойке. С терминала TBS этого автобуса нет."},
-{t:"10:15",n:"Awana SkyWay, Sky Sentral",ch:"Цены подтверждены, закрытий в декабре нет.",a:"Genting Highlands Premium Outlets, KM13, 69000 Genting Highlands, Pahang",h:"ежедневно 07:00–23:00",p:"RM11 в одну сторону, RM19 туда-обратно",st:"ok",ride:1,c:[3.4055,101.7825],q:"Sky Sentral Awana SkyWay",u:"https://www.rwgenting.com/en/getting-here/cable-car.html",ul:"Билеты",x:"Техобслуживание в 2026 было в январе, апреле, июле и октябре, на декабрь закрытий нет; проверить накануне. В грозу и сильный ветер останавливают. Камера хранения на Sky Sentral L2."},
+{t:"10:15",n:"Awana SkyWay, Sky Sentral",a:"Genting Highlands Premium Outlets, KM13, 69000 Genting Highlands, Pahang",h:"ежедневно 07:00–23:00",p:"RM11 в одну сторону, RM19 туда-обратно",st:"ok",ride:1,c:[3.4055,101.7825],q:"Sky Sentral Awana SkyWay",u:"https://www.rwgenting.com/en/getting-here/cable-car.html",ul:"Билеты",x:"Техобслуживание в 2026 было в январе, апреле, июле и октябре, на декабрь закрытий нет; проверить накануне. В грозу и сильный ветер останавливают. Камера хранения на Sky Sentral L2."},
 {t:"10:35",n:"Chin Swee Caves Temple",a:"Chin Swee Station, 69000 Genting Highlands, Pahang",h:"≈08:00–19:00, надёжно 09:00–18:00",p:"бесплатно, выход на станции без доплаты",st:"check",out:1,c:[3.415,101.79],x:"Выйти на промежуточной станции, дальше эскалаторы. В тумане видов нет, мокрые лестницы лучше пропустить.",src:["https://nst.com.my/amp/lifestyle/sunday-vibes/2024/11/1138783/heavenly-views-hellish-lessons-exploring-chin-swee-temple"],rain:{n:"SkyAvenue",a:"Resorts World Genting, 69000 Genting Highlands",q:"SkyAvenue Genting Highlands",x:"Продолжить подъём на канатке, 10:00–22:00."}},
 {t:"12:00",n:"SkyAvenue",a:"Resorts World Genting, 69000 Genting Highlands, Pahang",h:"≈10:00–22:00",p:"обед ≈RM25–55",st:"ok",ride:1,c:[3.423,101.7975],u:"https://www.rwgenting.com/en/things-to-do/shopping/skyavenue-complex.html",ul:"Сайт",x:"Обед и прогулка под крышей. В дождь крытый парк Skytropolis и кино. В 2024–2025 здесь шла бесплатная Winter Wonderland, анонса 2026 пока нет."},
 {t:"15:00",n:"Genting Highlands Premium Outlets",a:"KM13, Genting Highlands, 69000 Pahang",h:"ежедневно 10:00–22:00",p:"вход свободный",st:"ok",ride:1,c:[3.4055,101.7825],u:"https://www.premiumoutlets.com.my/genting-highlands-premium-outlets/directions",ul:"Сайт",x:"Спуск на канатке, outlets у нижней станции. Обратный автобус до KL Sentral удобнее в 17:00–18:00, последний в 22:30."}
@@ -297,7 +297,7 @@ stops:[
 {t:"08:30",n:"Завтрак и сборы",ch:"Выезд из отеля до 12:00, заселение было с 15:00.",a:"32 Jalan Yap Kwan Seng, 50450 Kuala Lumpur",h:"выезд до 12:00",p:"завтрак по тарифу",st:"ok",c:[3.1597,101.717],q:"ibis Kuala Lumpur City Centre, 32 Jalan Yap Kwan Seng",u:"https://all.accor.com/hotel/8732/index.en.shtml",ul:"Отель",x:"Попросить оставить чемодан до 14:30: по отзывам хранение есть, но политикой не записано."},
 {t:"10:00",n:"Suria KLCC или Ombak KLCC",ch:"Смотровая The View at 118 перенесена сюда: она открывается только 15 декабря.",a:"Kuala Lumpur City Centre, 50088 Kuala Lumpur",h:"10:00–22:00",p:"обед ≈RM20–45",st:"ok",c:[3.158,101.7123],q:"Suria KLCC",u:"https://www.suriaklcc.com.my/",ul:"Сайт",x:"Последние покупки под крышей. Вариант: смотровая The View at 118, открывается 15 декабря, 10:00–22:00, цену уточнить."},
 {t:"14:30",n:"KL Sentral",a:"KL Sentral, 50470 Kuala Lumpur",h:"на дорогу и поезд заложено до 90 мин",p:"Grab ≈RM12–20 или LRT ≈RM3",st:"ok",ride:1,c:[3.134,101.6865],q:"KLIA Ekspres KL Sentral",x:"С чемоданом проще Grab от отеля. Внутри идти по указателям KLIA Ekspres."},
-{t:"15:30",n:"KLIA Ekspres до Terminal 1",ch:"Тариф RM55 подтверждён, с 1 января RM65.",a:"KL Sentral → KLIA T1",h:"каждые 20 мин, 05:00–00:00, 28 мин",p:"RM55 (с 1 января RM65)",st:"ok",ride:1,q:"KLIA Terminal 1 Departures",u:"https://www.kliaekspres.com/products-fares/klia-ekspres/",ul:"Тарифы",x:"Выходить на первой аэропортовой остановке. Если поезд недоступен, Grab до KLIA Terminal 1 Departures.",src:["https://www.thestar.com.my/news/nation/2026/10/01/klia-ekspres-transit-fares-up-from-jan-1"]},
+{t:"15:30",n:"KLIA Ekspres до Terminal 1",a:"KL Sentral → KLIA T1",h:"каждые 20 мин, 05:00–00:00, 28 мин",p:"RM55 (с 1 января RM65)",st:"ok",ride:1,q:"KLIA Terminal 1 Departures",u:"https://www.kliaekspres.com/products-fares/klia-ekspres/",ul:"Тарифы",x:"Выходить на первой аэропортовой остановке. Если поезд недоступен, Grab до KLIA Terminal 1 Departures.",src:["https://www.thestar.com.my/news/nation/2026/10/01/klia-ekspres-transit-fares-up-from-jan-1"]},
 {t:"20:05",n:"MU8652 → Шанхай, MU247 → Москва",a:"KLIA Terminal 1",h:"18 дек: Пудун 01:35, пересадка 7 ч 50 мин, вылет 09:25, Шереметьево 14:35",p:"по билету",st:"ok",ride:1,q:"KLIA Terminal 1",x:"В KUL попросить бирку до SVO. Если второй посадочный выдадут в Шанхае, узнать, где ночью работает трансферная стойка внутри транзитной зоны."}
 ]}
 ];
